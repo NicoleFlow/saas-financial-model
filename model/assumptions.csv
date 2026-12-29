@@ -1,0 +1,561 @@
+assumption,geography,year,value
+sub_new,North America,2027,11
+sub_new,North America,2028,12.5
+sub_new,North America,2029,14
+sub_new,North America,2030,15.5
+sub_new,North America,2031,17
+sub_new,EMEA,2027,7.5
+sub_new,EMEA,2028,8.6
+sub_new,EMEA,2029,9.8
+sub_new,EMEA,2030,10.9
+sub_new,EMEA,2031,12
+sub_new,APAC,2027,6.5
+sub_new,APAC,2028,8.4
+sub_new,APAC,2029,10.3
+sub_new,APAC,2030,12.1
+sub_new,APAC,2031,14
+sub_new,Latin America,2027,3
+sub_new,Latin America,2028,3.6
+sub_new,Latin America,2029,4.3
+sub_new,Latin America,2030,4.9
+sub_new,Latin America,2031,5.5
+sub_renew,North America,2027,0.65
+sub_renew,North America,2028,0.665
+sub_renew,North America,2029,0.68
+sub_renew,North America,2030,0.695
+sub_renew,North America,2031,0.71
+sub_renew,EMEA,2027,0.65
+sub_renew,EMEA,2028,0.665
+sub_renew,EMEA,2029,0.68
+sub_renew,EMEA,2030,0.695
+sub_renew,EMEA,2031,0.71
+sub_renew,APAC,2027,0.65
+sub_renew,APAC,2028,0.665
+sub_renew,APAC,2029,0.68
+sub_renew,APAC,2030,0.695
+sub_renew,APAC,2031,0.71
+sub_renew,Latin America,2027,0.65
+sub_renew,Latin America,2028,0.665
+sub_renew,Latin America,2029,0.68
+sub_renew,Latin America,2030,0.695
+sub_renew,Latin America,2031,0.71
+sub_price,North America,2027,120
+sub_price,North America,2028,123.6
+sub_price,North America,2029,127.31
+sub_price,North America,2030,131.13
+sub_price,North America,2031,135.06
+sub_price,EMEA,2027,120
+sub_price,EMEA,2028,123.6
+sub_price,EMEA,2029,127.31
+sub_price,EMEA,2030,131.13
+sub_price,EMEA,2031,135.06
+sub_price,APAC,2027,120
+sub_price,APAC,2028,123.6
+sub_price,APAC,2029,127.31
+sub_price,APAC,2030,131.13
+sub_price,APAC,2031,135.06
+sub_price,Latin America,2027,120
+sub_price,Latin America,2028,123.6
+sub_price,Latin America,2029,127.31
+sub_price,Latin America,2030,131.13
+sub_price,Latin America,2031,135.06
+sub_new1,North America,2027,0.7
+sub_new1,North America,2028,0.68
+sub_new1,North America,2029,0.66
+sub_new1,North America,2030,0.64
+sub_new1,North America,2031,0.62
+sub_new1,EMEA,2027,0.72
+sub_new1,EMEA,2028,0.7
+sub_new1,EMEA,2029,0.68
+sub_new1,EMEA,2030,0.66
+sub_new1,EMEA,2031,0.64
+sub_new1,APAC,2027,0.8
+sub_new1,APAC,2028,0.78
+sub_new1,APAC,2029,0.76
+sub_new1,APAC,2030,0.74
+sub_new1,APAC,2031,0.72
+sub_new1,Latin America,2027,0.85
+sub_new1,Latin America,2028,0.83
+sub_new1,Latin America,2029,0.81
+sub_new1,Latin America,2030,0.79
+sub_new1,Latin America,2031,0.77
+sub_new2,North America,2027,0.2
+sub_new2,North America,2028,0.21
+sub_new2,North America,2029,0.22
+sub_new2,North America,2030,0.23
+sub_new2,North America,2031,0.24
+sub_new2,EMEA,2027,0.18
+sub_new2,EMEA,2028,0.19
+sub_new2,EMEA,2029,0.2
+sub_new2,EMEA,2030,0.21
+sub_new2,EMEA,2031,0.22
+sub_new2,APAC,2027,0.14
+sub_new2,APAC,2028,0.15
+sub_new2,APAC,2029,0.16
+sub_new2,APAC,2030,0.17
+sub_new2,APAC,2031,0.18
+sub_new2,Latin America,2027,0.1
+sub_new2,Latin America,2028,0.1125
+sub_new2,Latin America,2029,0.125
+sub_new2,Latin America,2030,0.1375
+sub_new2,Latin America,2031,0.15
+sub_ren1,North America,2027,0.4
+sub_ren1,North America,2028,0.4
+sub_ren1,North America,2029,0.4
+sub_ren1,North America,2030,0.4
+sub_ren1,North America,2031,0.4
+sub_ren1,EMEA,2027,0.4
+sub_ren1,EMEA,2028,0.4
+sub_ren1,EMEA,2029,0.4
+sub_ren1,EMEA,2030,0.4
+sub_ren1,EMEA,2031,0.4
+sub_ren1,APAC,2027,0.4
+sub_ren1,APAC,2028,0.4
+sub_ren1,APAC,2029,0.4
+sub_ren1,APAC,2030,0.4
+sub_ren1,APAC,2031,0.4
+sub_ren1,Latin America,2027,0.4
+sub_ren1,Latin America,2028,0.4
+sub_ren1,Latin America,2029,0.4
+sub_ren1,Latin America,2030,0.4
+sub_ren1,Latin America,2031,0.4
+sub_ren2,North America,2027,0.4
+sub_ren2,North America,2028,0.4
+sub_ren2,North America,2029,0.4
+sub_ren2,North America,2030,0.4
+sub_ren2,North America,2031,0.4
+sub_ren2,EMEA,2027,0.4
+sub_ren2,EMEA,2028,0.4
+sub_ren2,EMEA,2029,0.4
+sub_ren2,EMEA,2030,0.4
+sub_ren2,EMEA,2031,0.4
+sub_ren2,APAC,2027,0.4
+sub_ren2,APAC,2028,0.4
+sub_ren2,APAC,2029,0.4
+sub_ren2,APAC,2030,0.4
+sub_ren2,APAC,2031,0.4
+sub_ren2,Latin America,2027,0.4
+sub_ren2,Latin America,2028,0.4
+sub_ren2,Latin America,2029,0.4
+sub_ren2,Latin America,2030,0.4
+sub_ren2,Latin America,2031,0.4
+ent_new,North America,2027,4
+ent_new,North America,2028,5
+ent_new,North America,2029,6
+ent_new,North America,2030,6
+ent_new,North America,2031,7
+ent_new,EMEA,2027,2
+ent_new,EMEA,2028,3
+ent_new,EMEA,2029,3
+ent_new,EMEA,2030,4
+ent_new,EMEA,2031,5
+ent_new,APAC,2027,2
+ent_new,APAC,2028,2
+ent_new,APAC,2029,3
+ent_new,APAC,2030,3
+ent_new,APAC,2031,3
+ent_new,Latin America,2027,1
+ent_new,Latin America,2028,1
+ent_new,Latin America,2029,1
+ent_new,Latin America,2030,2
+ent_new,Latin America,2031,2
+ent_academic,North America,2027,0.5
+ent_academic,North America,2028,0.45
+ent_academic,North America,2029,0.4
+ent_academic,North America,2030,0.35
+ent_academic,North America,2031,0.3
+ent_academic,EMEA,2027,0.5
+ent_academic,EMEA,2028,0.45
+ent_academic,EMEA,2029,0.4
+ent_academic,EMEA,2030,0.35
+ent_academic,EMEA,2031,0.3
+ent_academic,APAC,2027,0.5
+ent_academic,APAC,2028,0.45
+ent_academic,APAC,2029,0.4
+ent_academic,APAC,2030,0.35
+ent_academic,APAC,2031,0.3
+ent_academic,Latin America,2027,0.5
+ent_academic,Latin America,2028,0.45
+ent_academic,Latin America,2029,0.4
+ent_academic,Latin America,2030,0.35
+ent_academic,Latin America,2031,0.3
+aca_renew,North America,2027,0.9
+aca_renew,North America,2028,0.9
+aca_renew,North America,2029,0.9
+aca_renew,North America,2030,0.9
+aca_renew,North America,2031,0.9
+aca_renew,EMEA,2027,0.9
+aca_renew,EMEA,2028,0.9
+aca_renew,EMEA,2029,0.9
+aca_renew,EMEA,2030,0.9
+aca_renew,EMEA,2031,0.9
+aca_renew,APAC,2027,0.9
+aca_renew,APAC,2028,0.9
+aca_renew,APAC,2029,0.9
+aca_renew,APAC,2030,0.9
+aca_renew,APAC,2031,0.9
+aca_renew,Latin America,2027,0.9
+aca_renew,Latin America,2028,0.9
+aca_renew,Latin America,2029,0.9
+aca_renew,Latin America,2030,0.9
+aca_renew,Latin America,2031,0.9
+com_renew,North America,2027,0.7
+com_renew,North America,2028,0.7
+com_renew,North America,2029,0.7
+com_renew,North America,2030,0.7
+com_renew,North America,2031,0.7
+com_renew,EMEA,2027,0.7
+com_renew,EMEA,2028,0.7
+com_renew,EMEA,2029,0.7
+com_renew,EMEA,2030,0.7
+com_renew,EMEA,2031,0.7
+com_renew,APAC,2027,0.7
+com_renew,APAC,2028,0.7
+com_renew,APAC,2029,0.7
+com_renew,APAC,2030,0.7
+com_renew,APAC,2031,0.7
+com_renew,Latin America,2027,0.7
+com_renew,Latin America,2028,0.7
+com_renew,Latin America,2029,0.7
+com_renew,Latin America,2030,0.7
+com_renew,Latin America,2031,0.7
+ent_seats,North America,2027,20
+ent_seats,North America,2028,30
+ent_seats,North America,2029,40
+ent_seats,North America,2030,50
+ent_seats,North America,2031,60
+ent_seats,EMEA,2027,20
+ent_seats,EMEA,2028,30
+ent_seats,EMEA,2029,40
+ent_seats,EMEA,2030,50
+ent_seats,EMEA,2031,60
+ent_seats,APAC,2027,20
+ent_seats,APAC,2028,30
+ent_seats,APAC,2029,40
+ent_seats,APAC,2030,50
+ent_seats,APAC,2031,60
+ent_seats,Latin America,2027,20
+ent_seats,Latin America,2028,30
+ent_seats,Latin America,2029,40
+ent_seats,Latin America,2030,50
+ent_seats,Latin America,2031,60
+aca_base,North America,2027,500
+aca_base,North America,2028,515
+aca_base,North America,2029,530.45
+aca_base,North America,2030,546.36
+aca_base,North America,2031,562.75
+aca_base,EMEA,2027,500
+aca_base,EMEA,2028,515
+aca_base,EMEA,2029,530.45
+aca_base,EMEA,2030,546.36
+aca_base,EMEA,2031,562.75
+aca_base,APAC,2027,500
+aca_base,APAC,2028,515
+aca_base,APAC,2029,530.45
+aca_base,APAC,2030,546.36
+aca_base,APAC,2031,562.75
+aca_base,Latin America,2027,500
+aca_base,Latin America,2028,515
+aca_base,Latin America,2029,530.45
+aca_base,Latin America,2030,546.36
+aca_base,Latin America,2031,562.75
+com_base,North America,2027,1000
+com_base,North America,2028,1030
+com_base,North America,2029,1060.9
+com_base,North America,2030,1092.73
+com_base,North America,2031,1125.51
+com_base,EMEA,2027,1000
+com_base,EMEA,2028,1030
+com_base,EMEA,2029,1060.9
+com_base,EMEA,2030,1092.73
+com_base,EMEA,2031,1125.51
+com_base,APAC,2027,1000
+com_base,APAC,2028,1030
+com_base,APAC,2029,1060.9
+com_base,APAC,2030,1092.73
+com_base,APAC,2031,1125.51
+com_base,Latin America,2027,1000
+com_base,Latin America,2028,1030
+com_base,Latin America,2029,1060.9
+com_base,Latin America,2030,1092.73
+com_base,Latin America,2031,1125.51
+aca_seat_fee,North America,2027,100
+aca_seat_fee,North America,2028,103
+aca_seat_fee,North America,2029,106.09
+aca_seat_fee,North America,2030,109.27
+aca_seat_fee,North America,2031,112.55
+aca_seat_fee,EMEA,2027,100
+aca_seat_fee,EMEA,2028,103
+aca_seat_fee,EMEA,2029,106.09
+aca_seat_fee,EMEA,2030,109.27
+aca_seat_fee,EMEA,2031,112.55
+aca_seat_fee,APAC,2027,100
+aca_seat_fee,APAC,2028,103
+aca_seat_fee,APAC,2029,106.09
+aca_seat_fee,APAC,2030,109.27
+aca_seat_fee,APAC,2031,112.55
+aca_seat_fee,Latin America,2027,100
+aca_seat_fee,Latin America,2028,103
+aca_seat_fee,Latin America,2029,106.09
+aca_seat_fee,Latin America,2030,109.27
+aca_seat_fee,Latin America,2031,112.55
+com_seat_fee,North America,2027,250
+com_seat_fee,North America,2028,257.5
+com_seat_fee,North America,2029,265.22
+com_seat_fee,North America,2030,273.18
+com_seat_fee,North America,2031,281.38
+com_seat_fee,EMEA,2027,250
+com_seat_fee,EMEA,2028,257.5
+com_seat_fee,EMEA,2029,265.22
+com_seat_fee,EMEA,2030,273.18
+com_seat_fee,EMEA,2031,281.38
+com_seat_fee,APAC,2027,250
+com_seat_fee,APAC,2028,257.5
+com_seat_fee,APAC,2029,265.22
+com_seat_fee,APAC,2030,273.18
+com_seat_fee,APAC,2031,281.38
+com_seat_fee,Latin America,2027,250
+com_seat_fee,Latin America,2028,257.5
+com_seat_fee,Latin America,2029,265.22
+com_seat_fee,Latin America,2030,273.18
+com_seat_fee,Latin America,2031,281.38
+ent_setup,North America,2027,5000
+ent_setup,North America,2028,5000
+ent_setup,North America,2029,5000
+ent_setup,North America,2030,5000
+ent_setup,North America,2031,5000
+ent_setup,EMEA,2027,5000
+ent_setup,EMEA,2028,5000
+ent_setup,EMEA,2029,5000
+ent_setup,EMEA,2030,5000
+ent_setup,EMEA,2031,5000
+ent_setup,APAC,2027,5000
+ent_setup,APAC,2028,5000
+ent_setup,APAC,2029,5000
+ent_setup,APAC,2030,5000
+ent_setup,APAC,2031,5000
+ent_setup,Latin America,2027,5000
+ent_setup,Latin America,2028,5000
+ent_setup,Latin America,2029,5000
+ent_setup,Latin America,2030,5000
+ent_setup,Latin America,2031,5000
+ent_new1,North America,2027,0.5
+ent_new1,North America,2028,0.5
+ent_new1,North America,2029,0.5
+ent_new1,North America,2030,0.5
+ent_new1,North America,2031,0.5
+ent_new1,EMEA,2027,0.5
+ent_new1,EMEA,2028,0.5
+ent_new1,EMEA,2029,0.5
+ent_new1,EMEA,2030,0.5
+ent_new1,EMEA,2031,0.5
+ent_new1,APAC,2027,0.5
+ent_new1,APAC,2028,0.5
+ent_new1,APAC,2029,0.5
+ent_new1,APAC,2030,0.5
+ent_new1,APAC,2031,0.5
+ent_new1,Latin America,2027,0.5
+ent_new1,Latin America,2028,0.5
+ent_new1,Latin America,2029,0.5
+ent_new1,Latin America,2030,0.5
+ent_new1,Latin America,2031,0.5
+ent_new2,North America,2027,0.3
+ent_new2,North America,2028,0.3
+ent_new2,North America,2029,0.3
+ent_new2,North America,2030,0.3
+ent_new2,North America,2031,0.3
+ent_new2,EMEA,2027,0.3
+ent_new2,EMEA,2028,0.3
+ent_new2,EMEA,2029,0.3
+ent_new2,EMEA,2030,0.3
+ent_new2,EMEA,2031,0.3
+ent_new2,APAC,2027,0.3
+ent_new2,APAC,2028,0.3
+ent_new2,APAC,2029,0.3
+ent_new2,APAC,2030,0.3
+ent_new2,APAC,2031,0.3
+ent_new2,Latin America,2027,0.3
+ent_new2,Latin America,2028,0.3
+ent_new2,Latin America,2029,0.3
+ent_new2,Latin America,2030,0.3
+ent_new2,Latin America,2031,0.3
+ent_ren1,North America,2027,0.1
+ent_ren1,North America,2028,0.1
+ent_ren1,North America,2029,0.1
+ent_ren1,North America,2030,0.1
+ent_ren1,North America,2031,0.1
+ent_ren1,EMEA,2027,0.1
+ent_ren1,EMEA,2028,0.1
+ent_ren1,EMEA,2029,0.1
+ent_ren1,EMEA,2030,0.1
+ent_ren1,EMEA,2031,0.1
+ent_ren1,APAC,2027,0.1
+ent_ren1,APAC,2028,0.1
+ent_ren1,APAC,2029,0.1
+ent_ren1,APAC,2030,0.1
+ent_ren1,APAC,2031,0.1
+ent_ren1,Latin America,2027,0.1
+ent_ren1,Latin America,2028,0.1
+ent_ren1,Latin America,2029,0.1
+ent_ren1,Latin America,2030,0.1
+ent_ren1,Latin America,2031,0.1
+ent_ren2,North America,2027,0.4
+ent_ren2,North America,2028,0.4
+ent_ren2,North America,2029,0.4
+ent_ren2,North America,2030,0.4
+ent_ren2,North America,2031,0.4
+ent_ren2,EMEA,2027,0.4
+ent_ren2,EMEA,2028,0.4
+ent_ren2,EMEA,2029,0.4
+ent_ren2,EMEA,2030,0.4
+ent_ren2,EMEA,2031,0.4
+ent_ren2,APAC,2027,0.4
+ent_ren2,APAC,2028,0.4
+ent_ren2,APAC,2029,0.4
+ent_ren2,APAC,2030,0.4
+ent_ren2,APAC,2031,0.4
+ent_ren2,Latin America,2027,0.4
+ent_ren2,Latin America,2028,0.4
+ent_ren2,Latin America,2029,0.4
+ent_ren2,Latin America,2030,0.4
+ent_ren2,Latin America,2031,0.4
+seat_add,North America,2027,4
+seat_add,North America,2028,4.25
+seat_add,North America,2029,4.5
+seat_add,North America,2030,4.75
+seat_add,North America,2031,5
+seat_add,EMEA,2027,3.5
+seat_add,EMEA,2028,3.75
+seat_add,EMEA,2029,4
+seat_add,EMEA,2030,4.25
+seat_add,EMEA,2031,4.5
+seat_add,APAC,2027,3
+seat_add,APAC,2028,3.25
+seat_add,APAC,2029,3.5
+seat_add,APAC,2030,3.75
+seat_add,APAC,2031,4
+seat_add,Latin America,2027,2
+seat_add,Latin America,2028,2.25
+seat_add,Latin America,2029,2.5
+seat_add,Latin America,2030,2.75
+seat_add,Latin America,2031,3
+aca_seat_renew,North America,2027,0.97
+aca_seat_renew,North America,2028,0.97
+aca_seat_renew,North America,2029,0.97
+aca_seat_renew,North America,2030,0.97
+aca_seat_renew,North America,2031,0.97
+aca_seat_renew,EMEA,2027,0.97
+aca_seat_renew,EMEA,2028,0.97
+aca_seat_renew,EMEA,2029,0.97
+aca_seat_renew,EMEA,2030,0.97
+aca_seat_renew,EMEA,2031,0.97
+aca_seat_renew,APAC,2027,0.97
+aca_seat_renew,APAC,2028,0.97
+aca_seat_renew,APAC,2029,0.97
+aca_seat_renew,APAC,2030,0.97
+aca_seat_renew,APAC,2031,0.97
+aca_seat_renew,Latin America,2027,0.97
+aca_seat_renew,Latin America,2028,0.97
+aca_seat_renew,Latin America,2029,0.97
+aca_seat_renew,Latin America,2030,0.97
+aca_seat_renew,Latin America,2031,0.97
+com_seat_renew,North America,2027,0.88
+com_seat_renew,North America,2028,0.8875
+com_seat_renew,North America,2029,0.895
+com_seat_renew,North America,2030,0.9025
+com_seat_renew,North America,2031,0.91
+com_seat_renew,EMEA,2027,0.86
+com_seat_renew,EMEA,2028,0.8675
+com_seat_renew,EMEA,2029,0.875
+com_seat_renew,EMEA,2030,0.8825
+com_seat_renew,EMEA,2031,0.89
+com_seat_renew,APAC,2027,0.82
+com_seat_renew,APAC,2028,0.83
+com_seat_renew,APAC,2029,0.84
+com_seat_renew,APAC,2030,0.85
+com_seat_renew,APAC,2031,0.86
+com_seat_renew,Latin America,2027,0.78
+com_seat_renew,Latin America,2028,0.7925
+com_seat_renew,Latin America,2029,0.805
+com_seat_renew,Latin America,2030,0.8175
+com_seat_renew,Latin America,2031,0.83
+seat_new1,North America,2027,0.6
+seat_new1,North America,2028,0.5875
+seat_new1,North America,2029,0.575
+seat_new1,North America,2030,0.5625
+seat_new1,North America,2031,0.55
+seat_new1,EMEA,2027,0.6
+seat_new1,EMEA,2028,0.5875
+seat_new1,EMEA,2029,0.575
+seat_new1,EMEA,2030,0.5625
+seat_new1,EMEA,2031,0.55
+seat_new1,APAC,2027,0.65
+seat_new1,APAC,2028,0.6375
+seat_new1,APAC,2029,0.625
+seat_new1,APAC,2030,0.6125
+seat_new1,APAC,2031,0.6
+seat_new1,Latin America,2027,0.7
+seat_new1,Latin America,2028,0.6875
+seat_new1,Latin America,2029,0.675
+seat_new1,Latin America,2030,0.6625
+seat_new1,Latin America,2031,0.65
+seat_new2,North America,2027,0.25
+seat_new2,North America,2028,0.255
+seat_new2,North America,2029,0.26
+seat_new2,North America,2030,0.265
+seat_new2,North America,2031,0.27
+seat_new2,EMEA,2027,0.25
+seat_new2,EMEA,2028,0.255
+seat_new2,EMEA,2029,0.26
+seat_new2,EMEA,2030,0.265
+seat_new2,EMEA,2031,0.27
+seat_new2,APAC,2027,0.22
+seat_new2,APAC,2028,0.2275
+seat_new2,APAC,2029,0.235
+seat_new2,APAC,2030,0.2425
+seat_new2,APAC,2031,0.25
+seat_new2,Latin America,2027,0.2
+seat_new2,Latin America,2028,0.205
+seat_new2,Latin America,2029,0.21
+seat_new2,Latin America,2030,0.215
+seat_new2,Latin America,2031,0.22
+seat_ren1,North America,2027,0.1
+seat_ren1,North America,2028,0.1
+seat_ren1,North America,2029,0.1
+seat_ren1,North America,2030,0.1
+seat_ren1,North America,2031,0.1
+seat_ren1,EMEA,2027,0.1
+seat_ren1,EMEA,2028,0.1
+seat_ren1,EMEA,2029,0.1
+seat_ren1,EMEA,2030,0.1
+seat_ren1,EMEA,2031,0.1
+seat_ren1,APAC,2027,0.1
+seat_ren1,APAC,2028,0.1
+seat_ren1,APAC,2029,0.1
+seat_ren1,APAC,2030,0.1
+seat_ren1,APAC,2031,0.1
+seat_ren1,Latin America,2027,0.1
+seat_ren1,Latin America,2028,0.1
+seat_ren1,Latin America,2029,0.1
+seat_ren1,Latin America,2030,0.1
+seat_ren1,Latin America,2031,0.1
+seat_ren2,North America,2027,0.4
+seat_ren2,North America,2028,0.4
+seat_ren2,North America,2029,0.4
+seat_ren2,North America,2030,0.4
+seat_ren2,North America,2031,0.4
+seat_ren2,EMEA,2027,0.4
+seat_ren2,EMEA,2028,0.4
+seat_ren2,EMEA,2029,0.4
+seat_ren2,EMEA,2030,0.4
+seat_ren2,EMEA,2031,0.4
+seat_ren2,APAC,2027,0.4
+seat_ren2,APAC,2028,0.4
+seat_ren2,APAC,2029,0.4
+seat_ren2,APAC,2030,0.4
+seat_ren2,APAC,2031,0.4
+seat_ren2,Latin America,2027,0.4
+seat_ren2,Latin America,2028,0.4
+seat_ren2,Latin America,2029,0.4
+seat_ren2,Latin America,2030,0.4
+seat_ren2,Latin America,2031,0.4

@@ -1,0 +1,6 @@
+.DS_Store
+.Rhistory
+.RData
+model/r_annual.csv
+model/r_per_user.csv
+model/assumptions_original.csv

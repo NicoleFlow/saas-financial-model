@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Usage-based pricing model</title>
+<meta name="claude:search" content="A case study of how three pricing tiers are designed for three customer segments, in five steps from the segments to the price page. Each tier bundles the features one segment needs. A flow cytometry analysis app from a fictional software business is the example, and the result is three tiers charged per approved report. A person edits the placeholder prices, picks a yearly report volume and sees the invoice in each tier next to the account-based price. White cards on a pale ground with cobalt and coral. Also known as a pricing calculator or tier comparison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--paper:#FAFBFD;--surface:#FFF;--line:#D2D9E6;--strong:#717E98;--ink:#0E192D;--muted:#4A566E;--primary:#1D5BD6;--soft:#DEE7FB;--accent:#FF7A59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/26px "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+section{padding:40px max(5vw,16px)}section>*{max-width:1160px;margin-inline:auto}
+section.white{background:var(--surface);border-block:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.12;letter-spacing:-.015em;font-weight:600;margin:0 auto 12px;text-wrap:balance}
+h2{font-size:24px;line-height:32px;font-weight:600;margin:0 auto 8px}h3{font-size:18px;line-height:26px;font-weight:600;margin:0}
+p{margin:0 0 12px}.lead,.note{color:var(--muted)}.lead>span,.note>span{display:block;max-width:68ch}.note{font-size:14px;line-height:20px}
+a{color:var(--primary)}
+.group{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-top:32px;margin-bottom:12px}
+.group span{color:var(--muted);font-size:14px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card>ul{margin:0 0 4px}.card>p{font-size:14px;line-height:20px;color:var(--muted);margin:0 0 4px}
+.fee{border-radius:4px;padding:10px 12px;font-size:14px;line-height:20px}
+.fee b{display:block;font-weight:600}
+.fixed{background:#E9EDF4}.use{background:var(--primary);color:#fff}.free{border:1px dashed var(--strong)}
+.amt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+input[type=number]{font-family:inherit;font-weight:600;font-size:16px;line-height:24px;width:100px;min-height:44px;padding:8px 10px;border:1px solid var(--strong);border-radius:4px;background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums}
+.bands{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,.75fr);gap:6px;align-items:center;margin-top:4px}.bands input[type=number]{width:100%;padding-inline:8px}#above{grid-column:span 2}
+.group .tag{display:inline-block;background:var(--accent);color:var(--ink);font-weight:600;font-size:13px;line-height:18px;padding:1px 8px;border-radius:4px}
+ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:20px}li+li{margin-top:4px}
+button{font:600 14px/20px "IBM Plex Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--primary);background:var(--surface);color:var(--primary);cursor:pointer}
+button:hover{background:var(--soft)}:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+.lab{display:grid;gap:8px 32px;grid-template-columns:minmax(0,3fr) minmax(0,2fr);margin-block:16px 24px}
+.lab label{font-weight:600;font-size:14px}.row{display:flex;gap:16px;align-items:center;margin-top:4px}
+input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none;margin:0}
+input[type=range]{flex:1;height:44px;accent-color:var(--primary)}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--primary);flex:none}
+.inv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding-block:18px;border-top:1px solid var(--line)}
+.total{font-weight:600;font-size:24px;line-height:32px;color:var(--primary);font-variant-numeric:tabular-nums}.now .total{color:var(--ink)}
+.stack{display:flex;height:36px;gap:2px;margin-bottom:8px}.stack i{display:block;border-radius:2px;min-width:3px}
+.stack .f{background:#8B97AF}.stack .a{background:var(--accent)}.stack .u{background:var(--primary)}.stack .c{background:var(--ink)}
+.lines{font-size:14px;line-height:22px;color:var(--muted)}.lines span{margin-right:16px;display:inline-block}
+.lines em{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.call{background:var(--soft);border-radius:8px;padding:16px 24px;margin-top:8px}.call p:last-child{margin:0}
+.planhead{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:32px}.planhead>div:first-child{flex:1 1 420px}.planhead h2{max-width:24em;margin-inline:0;text-wrap:balance}
+.seg{display:flex;border:1px solid var(--primary);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--primary);color:#fff}.seg button:focus-visible{outline-offset:-4px}
+.plans{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.plan{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--primary);padding:27px 23px}.flag{position:absolute;top:-14px;left:23px;background:var(--primary);color:#fff;font-weight:600;font-size:13px;line-height:18px;padding:4px 12px;border-radius:14px}
+.plan h3{font-size:22px;line-height:30px}.plan p{color:var(--muted);font-size:14px;line-height:20px;margin:0 0 16px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}.price b{font-size:44px;line-height:52px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.price span{color:var(--muted);font-size:14px}
+.sub{font-size:14px;line-height:20px;min-height:40px;margin:4px 0 16px}
+.plan .go{width:100%}.plan.best .go{background:var(--primary);color:#fff}.plan.best .go:hover{background:#174BB2}
+.plan ul{list-style:none;padding:20px 0 0;margin:20px 0 0;border-top:1px solid var(--line)}.plan li{position:relative;padding-left:26px;font-size:15px;line-height:22px}.plan li+li{margin-top:10px}.plan li b{font-weight:600}
+.plan li::before{content:"";position:absolute;left:4px;top:4px;width:6px;height:11px;border:solid var(--primary);border-width:0 2px 2px 0;transform:rotate(45deg)}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;color:var(--primary);min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:20px;font-size:20px}details[open] summary::before{content:"\2212"}
+.disc{border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:4px;background:var(--surface);padding:12px 16px;margin-bottom:28px;font-size:14px;line-height:21px;color:var(--muted)}.disc b{color:var(--ink)}
+.kick{color:var(--primary);font-weight:600;font-size:14px;line-height:20px;margin-bottom:4px}
+.big{font-size:16px;line-height:26px;color:var(--muted)}.big>span{display:block;max-width:68ch}
+.flow a{color:var(--ink);text-decoration:none}.flow a:hover{color:var(--primary);text-decoration:underline}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px;line-height:22px}th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--muted);font-size:14px;font-weight:600}tbody th{font-weight:600}tr.pick th,tr.pick td{background:var(--soft)}tr.pick th{padding-left:12px}tbody tr:not(.pick) th,thead th:first-child{padding-left:12px}td b{display:block;font-weight:600}td{color:var(--muted)}td b{color:var(--ink)}
+.feat th[scope=row]{width:40%;font-weight:400}.feat td{color:var(--ink)}.feat tbody th,.feat thead th:first-child{padding-left:12px}.feat .grp th{background:#E9EDF4;font-weight:600;font-size:14px;padding-block:8px}.feat td,.feat th[scope=row]{padding-block:9px}.y{display:inline-block;width:7px;height:13px;margin-left:4px;border:solid var(--primary);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.n{color:var(--strong);margin-left:4px}
+.need dt{font-size:14px}.card dl.need{display:block}.card dl.need div{padding:10px 0}
+ol.flow{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-block:20px;font-size:16px}
+.flow li{margin:0;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14px;line-height:20px;color:var(--muted)}
+.flow b{display:block;color:var(--ink);font-size:16px;line-height:24px}.flow .hit{background:var(--primary);border-color:var(--primary);color:#fff}.flow .hit b{color:#fff}
+dl{margin-block:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+dl div{padding:16px 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:21px}
+.flow.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:860px){.plans,ol.flow.five{grid-template-columns:minmax(0,1fr)}.sub{min-height:0}}
+@media(max-width:640px){.cards,.cards.two,.lab,dl,ol.flow,.inv{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:641px) and (max-width:860px){.card{padding:14px}.fee{padding:10px}input[type=number]{width:88px}.bands{gap:6px 4px}.bands input[type=number]{padding-inline:5px;font-size:15px}#p1,#p2{width:56px;padding-inline:6px;flex:none}.fixed .amt{gap:4px;font-size:13px}ol.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<section>
+<aside class="disc" aria-label="Disclaimer"><b>Disclaimer.</b> This case study is for illustration purposes only. The company, customers, product features, prices and volumes are fictitious, except for the analysis features of the cytometry_workflow prototype. Nothing on this page is an offer or a description of an existing commercial product.</aside>
+<h1>How to design three pricing tiers for three customer segments</h1>
+<p class="lead"><span>Each tier in this case study bundles the features that one group of customers needs. The design takes five steps, from the customer to the price page. It also replaces a price per user account, which gives teams a reason to share logins. The example is a fictional software business whose product is based on cytometry_workflow, a working app prototype that takes flow cytometry files to gated cell populations without code.</span></p>
+<ol class="flow five"><li><b><a href="#step1">1. Customer segments</a></b>Who buys, and what each group needs</li><li><b><a href="#step2">2. Value</a></b>What the product is worth to them</li><li><b><a href="#step3">3. Price structure</a></b>What goes into each tier, and what to charge for</li><li><b><a href="#step4">4. Price points</a></b>How much, checked against today's prices</li><li><b><a href="#step5">5. Presentation</a></b>How the options are shown</li></ol>
+<p class="note"><span>The steps follow the public <a href="https://www.optimalprice.com/framework">pricing framework by Optimal Price</a>.</span></p>
+</section>
+<section class="white">
+<div class="kick">Starting point</div>
+<h2>Today's price per account rewards sharing logins</h2>
+<p class="note" style="font-size:16px;line-height:26px"><span>A commercial team of 20 with its own server pays $42,000 a year when everyone has an account. If two people share each login, 10 accounts are enough and the team pays $12,000.</span></p>
+<div class="cards two">
+<article class="card"><h3>What the business loses</h3>
+<ul><li>Revenue stops following the number of people who use the product.</li><li>It can't see who its users are, so it can't support them or plan for growth.</li></ul></article>
+<article class="card"><h3>What the users lose</h3>
+<ul><li>Traceability: the record shows a login, not the person who set a gate or approved a result.</li><li>Collaboration: sharing and permissions work per person.</li><li>Data management: one login mixes the files and experiments of several people.</li></ul></article>
+</div>
+
+<div class="group"><h3>Today's prices</h3><span>2027 prices from the <a href="../model/index.html">SaaS financial model</a>, in US dollars per year.</span></div>
+<div class="cards two">
+<article class="card"><h3>Single user</h3><p>One person on a server shared with other customers.</p>
+<div class="fee fixed"><b>User account</b>$1,440 per user per year</div></article>
+<article class="card"><h3>Enterprise</h3><p>An organization with its own server.</p>
+<div class="fee fixed"><b>Server setup</b>$5,000 once</div>
+<div class="fee fixed"><b>Server, including 10 accounts</b>$12,000 per year, or $6,000 for academic customers</div>
+<div class="fee fixed"><b>Each additional account</b>$3,000 per user per year, or $1,200 for academic customers</div></article>
+</div>
+</section>
+<section id="step1">
+<div class="kick">Step 1: Customer segments</div>
+<h2>Three groups need different things from the same product</h2>
+<div class="cards" style="margin-top:16px">
+<article class="card"><h3>One person or a small lab</h3><p>Few reports, and not the same number every month</p><dl class="need"><div><dt>What it needs</dt><dd>A full analysis without a commitment</dd></div><div><dt>Its tier: Shared</dt><dd>All analysis steps, some free reports and no yearly minimum. Machine learning is paid for only when it is used.</dd></div></dl></article>
+<article class="card"><h3>A team with steady volume</h3><p>Many people work on the same data</p><dl class="need"><div><dt>What it needs</dt><dd>A way to divide the work and keep track of it</dd></div><div><dt>Its tier: Flexible</dt><dd>Project permissions, a usage overview and lower prices as volume grows. Some machine learning is included.</dd></div></dl></article>
+<article class="card"><h3>An organization with strict data requirements</h3><p>High volume, with its own rules for security</p><dl class="need"><div><dt>What it needs</dt><dd>Control over where data is stored and who can reach it</dd></div><div><dt>Its tier: Dedicated</dt><dd>Its own server, reserved computing capacity and the security features. Machine learning is included on every report.</dd></div></dl></article>
+</div>
+</section>
+<section class="white" id="step2">
+<div class="kick">Step 2: Value</div>
+<h2>Labs pay for time saved and for results they can repeat</h2>
+<div class="cards two">
+<article class="card"><h3>Time saved</h3>
+<ul><li>The app measures the scale and the positive/negative cut for every marker. In an R script, scales are typed and cuts are checked by hand.</li><li>Each file gets its own compensation matrix automatically.</li><li>A changed scale or compensation value shows at once. In the script, steps 1 to 7 run again.</li></ul>
+<div class="fee free"><b>Value per report</b><div class="amt"><input type="number" min="0" id="mins" aria-label="Minutes saved per report"> minutes saved</div><div class="amt">$<input type="number" min="0" id="wage" aria-label="Staff cost per hour"> staff cost per hour</div></div>
+<p>Both numbers are assumptions. The time saved hasn't been measured.</p></article>
+<article class="card"><h3>Reproducibility</h3>
+<ul><li>The same rules set the starting scales and cuts, whoever runs the analysis.</li><li>All files share one scale per marker, so they can be compared by eye.</li><li>The app exports an R script that gives the same counts without the app.</li></ul>
+<div class="fee free"><b>What the add-ons must keep</b>Clustering and dimensionality reduction usually start from random numbers. In this case study, the report stores the random seed, the settings and the software versions. It also stores the computed result, because some methods can differ slightly on another machine.</div></article>
+</div>
+</section>
+<section id="step3">
+<div class="kick">Step 3: Price structure</div>
+<h2>Each tier bundles what one segment needs</h2>
+<p class="big"><span>A feature goes into the lowest tier whose segment needs it. Features that everyone needs are in every tier, so nobody has to upgrade to do the basic work.</span></p>
+<div class="scroll"><table class="feat"><thead><tr><th>Feature</th><th>Shared</th><th>Flexible</th><th>Dedicated</th></tr></thead>
+<tbody><tr class="grp"><th colspan="4" scope="rowgroup">What everyone needs</th></tr>
+<tr><th scope="row">Unlimited user accounts</th><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">All analysis steps, from files to plots</th><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Export as an R script</th><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Settings and software versions stored with each report</th><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+</tbody>
+<tbody><tr class="grp"><th colspan="4" scope="rowgroup">What one person or a small lab needs: a low-risk start</th></tr>
+<tr><th scope="row">Free reports each year</th><td><i class="y" role="img" aria-label="Included"></i></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td></tr>
+<tr><th scope="row">No minimum number of reports</th><td><i class="y" role="img" aria-label="Included"></i></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Clustering and dimensionality reduction</th><td>Paid per report</td><td>Included on up to 25% of reports</td><td>Included on every report</td></tr>
+</tbody>
+<tbody><tr class="grp"><th colspan="4" scope="rowgroup">What a team needs: shared work and a cost it can track</th></tr>
+<tr><th scope="row">Project permissions</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Usage overview by person and project</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Lower prices as volume grows</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td><td>One low price</td></tr>
+<tr><th scope="row">Own server</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td>Optional</td><td>Included</td></tr>
+</tbody>
+<tbody><tr class="grp"><th colspan="4" scope="rowgroup">What an organization with strict rules needs: control</th></tr>
+<tr><th scope="row">Reserved computing capacity</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Single sign-on</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Audit log export</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Customer-held encryption keys</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+<tr><th scope="row">Choice of data region</th><td><span class="n" role="img" aria-label="Not included">–</span></td><td><span class="n" role="img" aria-label="Not included">–</span></td><td><i class="y" role="img" aria-label="Included"></i></td></tr>
+</tbody>
+</table></div>
+<p class="note" style="margin-top:12px"><span>The prototype covers the analysis steps and the R script. The other features are part of the pricing example and haven't been built.</span></p>
+<h3 style="margin-top:40px">What to charge for: the approved report</h3>
+<p class="big"><span>A good measure grows with the value a customer gets, gives a bill they can predict and doesn't push them to use the product badly.</span></p>
+<div class="scroll"><table><thead><tr><th>Charge per</th><th>Grows with value?</th><th>Predictable bill?</th><th>Encourages good use?</th></tr></thead><tbody>
+<tr><th>User account</th><td><b>Partly</b>More people doesn't mean more results</td><td><b>Yes</b>The number of accounts is known</td><td><b>No</b>It rewards sharing logins</td></tr>
+<tr><th>Computing time</th><td><b>No</b>A slow analysis isn't worth more</td><td><b>No</b>A lab can't estimate it in advance</td><td><b>No</b>It discourages trying things out</td></tr>
+<tr><th>File loaded</th><td><b>Partly</b>Files are input, not results</td><td><b>Yes</b>A lab plans its experiments</td><td><b>Partly</b>It discourages loading controls and repeats</td></tr>
+<tr class="pick"><th>Approved report</th><td><b>Yes</b>It is the result the lab needs</td><td><b>Mostly</b>A lab knows roughly how many it finalizes</td><td><b>Mostly</b>Trying things out is free, but a lab may delay approval</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:12px"><span>These ratings are a judgment and haven't been tested with customers. The cost of this choice is that the business carries the computing time for work that is never approved.</span></p>
+<h3 style="margin-top:32px">A report is charged once, when the lab approves it</h3>
+<ol class="flow"><li><b>Load files</b>Not charged</li><li><b>Scale, compensate, gate</b>Not charged, however often it is repeated</li><li><b>Draft report</b>Not charged, and marked as a draft</li><li class="hit"><b>Approve report</b>Charged once</li></ol>
+<p class="note"><span>Approving means that the lab accepts the results as final. It isn't a clinical sign-off, because the product is for research and not for diagnosis. Approval locks the settings and releases the report, the plots and the R script. A corrected version of the same input files isn't charged again. One report covers up to 96 files, which is one full plate.</span></p>
+</section>
+<section class="white" id="step4">
+<div class="kick">Step 4: Price points</div>
+<h2>Prices are set so that a mid-sized customer pays about the same as today</h2>
+<p class="big"><span>The reference is a commercial customer with 20 users and its own server. It pays $42,000 a year today. The other prices follow from two rules: the price per report falls with each tier, and each tier becomes the cheapest at some volume.</span></p>
+<p class="note"><span>One-time setup fees are left out. The number of users assumes 1,500 approved reports per user per year.</span></p>
+<div class="lab"><div><label for="n">Approved reports per year</label><div class="row"><input type="range" id="nr" min="0" max="150000" step="1500" aria-label="Approved reports per year, slider"><input type="number" id="n" min="0" max="1000000"></div><p class="note" id="users"></p></div>
+<div class="checks"><label><input type="checkbox" id="srv"> Own server (today and in tier 2)</label><label><input type="checkbox" id="aca"> Academic customer</label><div class="amt"><input type="number" min="0" max="100" id="u1" aria-label="Percent of reports that use clustering"> % of reports use clustering</div><div class="amt"><input type="number" min="0" max="100" id="u2" aria-label="Percent of reports that use dimensionality reduction"> % use dimensionality reduction</div></div></div>
+<div id="out"></div>
+<div class="call" id="steps" aria-live="polite"></div>
+<details><summary>Change the placeholder prices</summary>
+<div class="cards">
+<article class="card"><h3>Tier 1: Shared</h3><p>For a single user or small lab on the shared server.</p>
+<div class="fee free"><b>Free allowance per lab</b><div class="amt"><input type="number" min="0" id="free" aria-label="Tier 1 free reports per year"> reports per year</div></div>
+<div class="fee use"><b>Approved report</b><div class="amt">$<input type="number" min="0" step="0.05" id="r1" aria-label="Tier 1 price per report"> each</div></div>
+<div class="fee fixed"><b>Machine learning add-ons, per report that uses them</b>
+<div class="amt">$<input type="number" min="0" step="0.05" id="p1" aria-label="Clustering price"> Clustering</div>
+<div class="amt">$<input type="number" min="0" step="0.05" id="p2" aria-label="Dimensionality reduction price"> Dimensionality reduction</div></div>
+<ul><li>The free allowance covers all six steps of the app, from files to plots. Add-ons are charged on every report that uses them, including free ones.</li></ul></article>
+<article class="card"><h3>Tier 2: Flexible</h3><p>For a lab with steady volume that may need its own server.</p>
+<div class="fee use"><b>Approved report, by yearly volume</b><div class="bands">
+<label for="b1">Up to</label><input type="number" min="0" id="b1" aria-label="First band ends at"><span>$</span><input type="number" min="0" step="0.05" id="r2" aria-label="First band price per report">
+<label for="b2">Up to</label><input type="number" min="0" id="b2" aria-label="Second band ends at"><span>$</span><input type="number" min="0" step="0.05" id="r2b" aria-label="Second band price per report">
+<span id="above"></span><span>$</span><input type="number" min="0" step="0.05" id="r2c" aria-label="Third band price per report"></div></div>
+<div class="fee use"><b>Yearly minimum</b><div class="amt"><input type="number" min="0" id="min2" aria-label="Tier 2 minimum reports per year"> reports</div></div>
+<div class="fee fixed"><b>Optional single-tenant server</b><div class="amt">$<input type="number" min="0" id="s2" aria-label="Tier 2 server fee per year"> per year</div>Plus $5,000 setup, once</div>
+<ul><li>Each add-on is included on up to 25% of reports. Beyond that, it costs the tier 1 price.</li><li>Each price applies only to the reports inside its band, so the invoice never drops when volume grows.</li></ul></article>
+<article class="card"><h3>Tier 3: Dedicated</h3><p>For an organization with high volume or strict data requirements.</p>
+<div class="fee use"><b>Approved report</b><div class="amt">$<input type="number" min="0" step="0.05" id="r3" aria-label="Tier 3 price per report"> each</div></div>
+<div class="fee fixed"><b>Single-tenant server, always included</b><div class="amt">$<input type="number" min="0" id="s3" aria-label="Tier 3 server fee per year"> per year</div>Plus $5,000 setup, once</div>
+<ul><li>Add-ons on every report at no extra charge.</li><li>Performance: reserved computing capacity, which matters most for the add-ons on large files.</li><li>Privacy and security: single sign-on, audit log export, customer-held encryption keys and a choice of data region.</li></ul></article>
+</div>
+<div class="bar"><label for="disc">Academic discount in tiers 2 and 3</label><div class="amt" style="margin:0"><input type="number" min="0" max="100" id="disc"> %</div></div>
+<div class="bar"><button id="copy">Copy these prices</button><button id="reset">Reset to the first placeholders</button><span class="note" id="msg" role="status"></span></div>
+</details>
+</section>
+<section id="step5">
+<div class="planhead"><div><div class="kick">Step 5: Presentation</div><h2>Three options side by side make the choice easy</h2>
+<div class="group" style="margin:4px 0 0"><span class="tag">Placeholder prices</span><span>In US dollars</span></div></div>
+<div class="seg" role="group" aria-label="Customer type"><button id="com" aria-pressed="true">Commercial</button><button id="acad" aria-pressed="false">Academic</button></div></div>
+<div class="plans">
+<article class="plan"><h3>Shared</h3><p>For one person or a small lab</p>
+<div class="price"><b id="v1"></b><span>per approved report</span></div><div class="sub" id="w1"></div>
+<button class="go" data-n="1500" data-srv="">See an example invoice</button>
+<ul><li><b>Unlimited user accounts</b></li><li>Shared server</li><li>All analysis steps, from files to plots</li><li>Export as an R script</li><li id="x1"></li></ul></article>
+<article class="plan best"><div class="flag">Best for growing teams</div><h3>Flexible</h3><p>For a lab with steady volume</p>
+<div class="price"><b id="v2"></b><span>per approved report</span></div><div class="sub" id="w2"></div>
+<button class="go" data-n="30000" data-srv="1">See an example invoice</button>
+<ul><li><b>Unlimited user accounts</b></li><li>Everything in Shared</li><li>Project permissions for teams</li><li>Usage overview by person and project</li><li>Clustering and dimensionality reduction, each on up to 25% of reports</li><li id="x2"></li></ul></article>
+<article class="plan"><h3>Dedicated</h3><p>For high volume or strict data requirements</p>
+<div class="price"><b id="v3"></b><span>per approved report</span></div><div class="sub" id="w3"></div>
+<button class="go" data-n="90000" data-srv="1">See an example invoice</button>
+<ul><li><b>Unlimited user accounts</b></li><li>Everything in Flexible</li><li>Clustering and dimensionality reduction on every report</li><li>Reserved computing capacity</li><li>Single sign-on and audit log export</li><li>Customer-held encryption keys and a choice of data region</li></ul></article>
+</div>
+<p class="note" style="margin-top:12px"><span>A customer's own server also has a one-time setup fee of $5,000.</span></p>
+</section>
+<section class="white">
+<h2>What the design gets right, and what it doesn't prove</h2>
+<p class="big"><span>The method gives three bundles and a price structure with a reason behind each choice. It doesn't show that customers would pay these prices. With the first placeholders, the business would even earn less than today.</span></p>
+<dl>
+<div><dt>Does it stop account sharing?</dt><dd>It removes the reason for it, because another account costs nothing. A lab could still avoid approving reports, so unapproved results can't be exported.</dd></div>
+<div><dt>Do large customers pay less?</dt><dd>Yes. With the first placeholders, a commercial customer with 20 users and its own server pays $41,500 in tier 2 and $42,000 today. With 60 users, it pays $87,000 in tier 3 and $162,000 today. A higher report price would narrow that gap, but it would also raise the bill for smaller customers.</dd></div>
+<div><dt>What happens to total revenue?</dt><dd>With the same customers and the first placeholders, the tiers bring in $7.2M in 2031, against $9.2M at today's prices. The two are equal at about 1,970 reports per user per year. The Pricing tiers tab of the <a href="../model/index.html">SaaS financial model</a> shows every year.</dd></div>
+<div><dt>Why does tier 2 limit the included add-ons?</dt><dd>Included add-ons give a lab a reason to choose tier 2 even without its own server. The limit keeps heavy machine learning use from costing computing time without adding revenue. Tier 3 needs no limit, because its reserved capacity already caps the cost.</dd></div>
+<div><dt>Why keep the setup fee?</dt><dd>It pays for a separate service. Without it, a customer who leaves early would leave setup costs unpaid, and the contract would need a minimum term.</dd></div>
+<div><dt>Why give academic customers a discount?</dt><dd>Academic discounts are common for this kind of software, and the current model has them. The cost is that an academic report uses as much computing time as a commercial one.</dd></div>
+</dl>
+</section>
+<section>
+<h2>What to test before a launch</h2>
+<dl><div><dt>The bundles</dt><dd>Show customers in each segment the feature list. Ask what they would miss and what they would not pay for.</dd></div>
+<div><dt>Willingness to pay</dt><dd>Interview customers in each segment and ask at what price a report becomes too expensive.</dd></div>
+<div><dt>Real usage</dt><dd>Count approved reports per user for a few months. The tier limits and the revenue both depend on it.</dd></div>
+<div><dt>Time saved</dt><dd>Time the same analysis in an R script and in the app.</dd></div>
+<div><dt>Behavior</dt><dd>Run a pilot with a few labs. Check whether more people get their own account, and whether labs delay approving reports.</dd></div></dl>
+</section>
+<script>{
+const $=i=>document.getElementById(i),D={free:250,r1:1.2,p1:.2,p2:.1,u1:25,u2:25,mins:5,wage:45,b1:25000,r2:1,b2:100000,r2b:.9,r2c:.8,min2:10000,s2:12000,r3:.7,s3:24000,disc:50,n:30000,srv:true,aca:false};
+const KEY='pricing-model-v2',MAX=1e6,LIMIT=200000,RPU=1500,INC=25,cents=v=>Math.round(v*100)/100,num=v=>v.toLocaleString('en-US');
+const usd=x=>{const v=cents(x);return '$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})};
+let S={...D};
+const uses=(n,u)=>Math.round(n*Math.min(100,Math.max(0,u))/100),addons=(n,inc)=>uses(n,S.u1-inc)*S.p1+uses(n,S.u2-inc)*S.p2;
+const cut=x=>{const k=S.aca?1-Math.min(100,S.disc)/100:1;return{f:x.f*k,a:x.a*k,u:x.u*k}};
+const t1=n=>({f:0,a:addons(n,0),u:Math.max(0,n-S.free)*S.r1});
+const bands=q=>{const b=Math.max(S.b1,S.b2);return[[Math.min(q,S.b1),S.r2],[Math.max(0,Math.min(q,b)-S.b1),S.r2b],[Math.max(0,q-b),S.r2c]].filter(x=>x[0])};
+const t2=(n,srv)=>cut({f:srv?S.s2:0,a:addons(n,INC),u:bands(Math.max(n,S.min2)).reduce((t,[q,p])=>t+q*p,0)});
+const t3=n=>cut({f:S.s3,a:0,u:n*S.r3});
+const people=n=>Math.ceil(n/RPU);
+const today=n=>{const k=people(n);return S.srv?{f:S.aca?6000:12000,c:Math.max(0,k-10)*(S.aca?1200:3000),u:0,a:0}:{f:0,c:k*1440,u:0,a:0}};
+const sum=x=>x.f+x.a+x.u+(x.c||0);
+const from=(lo,hi)=>{for(let n=0;n<=LIMIT;n+=10)if(sum(hi(n))<sum(lo(n))-.005)return n;return -1};
+const step=(lo,hi,a,b)=>{const n=from(lo,hi);return n<0?`<b>${b}</b> never costs less than ${a}, up to ${num(LIMIT)} reports per year.`:n===0?`<b>${b}</b> costs less than ${a} even at zero reports, so ${a} has no price advantage for small labs.`:`<b>${b}</b> costs less than ${a} from about ${num(Math.ceil(n/100)*100)} reports per year.`};
+const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const worth=rows=>{const v=S.mins*S.wage/60*S.n,ok=rows.filter(x=>sum(x[1])<=v).map(x=>x[0].slice(0,6).toLowerCase()),no=rows.filter(x=>sum(x[1])>v).map(x=>x[0].slice(0,6).toLowerCase());
+ return `<p>At ${num(S.n)} reports, the time saved is worth <b>${usd(Math.round(v))}</b> a year. ${ok.length?`That covers the invoice in ${list(ok)}${no.length?`, but not in ${list(no)}, where other benefits, such as reproducibility, have to justify the rest`:''}.`:'That covers none of the three invoices.'}</p>`};
+const HUE={f:'#8B97AF',c:'#0E192D',a:'#FF7A59',u:'#1D5BD6'};
+function draw(){
+ const n=S.n,k=people(n),off=S.aca&&S.disc?`, after the ${S.disc}% academic discount`:'',now=today(n);
+ const tiers=[['Tier 1: Shared',t1(n),`${num(Math.max(0,n-S.free))} charged reports after ${num(Math.min(n,S.free))} free`],['Tier 2: Flexible',t2(n,S.srv),bands(Math.max(n,S.min2)).map(([q,p])=>`${num(q)} at ${usd(p)}`).join(' + ')+(n<S.min2?', the yearly minimum':'')+off],['Tier 3: Dedicated',t3(n),`${num(n)} reports`+off]];
+ const rows=[['Today: accounts',now,''],...tiers],max=Math.max(1,...rows.map(r=>sum(r[1])));
+ const key=(c,t)=>`<span><em style="background:${HUE[c]}"></em>${t}</span>`;
+ $('users').textContent=`About ${num(k)} user${k===1?'':'s'}`;
+ $('out').innerHTML=rows.map(([name,x,u],i)=>`<div class="inv${i?'':' now'}"><div><h3>${name}</h3><div class="total">${usd(sum(x))}</div><div class="note">${n?usd(sum(x)/n)+' per approved report':''}</div></div><div><div class="stack">${['f','c','a','u'].map(c=>x[c]?`<i class="${c}" style="width:${x[c]/max*100}%"></i>`:'').join('')}</div><div class="lines">${x.f?key('f',`Server ${usd(x.f)}`):''}${i?'':key('c',`Accounts ${usd(x.c)}: `+(S.srv?`${num(Math.max(0,k-10))} beyond the 10 included`:`${num(k)} single user${k===1?'':'s'}`))}${x.a?key('a',`Add-ons ${usd(x.a)}`):''}${i?key('u',`Usage ${usd(x.u)}: ${u}`):''}</div></div></div>`).join('');
+ const two=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),k2=S.aca?1-S.disc/100:1,low=Math.min(S.p1,S.p2),high=Math.max(S.p1,S.p2);
+ $('v1').textContent=two(S.r1);$('v2').textContent=two(S.r2*k2);$('v3').textContent=two(S.r3*k2);
+ $('w1').textContent=`First ${num(S.free)} reports a year are free${S.aca?'. Same price for academic labs':''}`;
+ $('w2').textContent=`Down to ${two(S.r2c*k2)} with volume. Minimum ${num(S.min2)} reports a year`;
+ $('w3').textContent=`Plus ${usd(S.s3*k2)} a year for your own server`;
+ $('x1').textContent=`Clustering and dimensionality reduction for ${two(low)} to ${two(high)} per report`;
+ $('x2').textContent=`Optional own server for ${usd(S.s2*k2)} a year`;
+ $('com').setAttribute('aria-pressed',!S.aca);$('acad').setAttribute('aria-pressed',S.aca);
+ $('above').textContent=`Above ${num(Math.max(S.b1,S.b2))}`;
+ $('steps').innerHTML=`<p>On the shared server, ${step(t1,n=>t2(n,false),'tier 1','tier 2')}</p><p>With a single-tenant server, ${step(n=>t2(n,true),t3,'tier 2','tier 3')}</p>`+worth(tiers);
+}
+const fill=()=>{for(const k in D){const e=$(k);if(typeof D[k]==='boolean')e.checked=S[k];else e.value=S[k]}$('nr').value=S.n;draw()};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+// State saved by an earlier version of the page has no discount and uses the old scale, so it is ignored.
+const load=o=>{if(!o||!('disc' in o))return;for(const k in D)if(typeof o[k]===typeof D[k]&&(typeof o[k]==='boolean'||isFinite(o[k])))S[k]=o[k]};
+for(const k in D)$(k).addEventListener('input',e=>{S[k]=typeof D[k]==='boolean'?e.target.checked:Math.max(0,+e.target.value||0);if(['u1','u2','disc'].includes(k))S[k]=Math.min(100,S[k]);if(k==='n'){S.n=Math.min(MAX,Math.round(S.n));$('nr').value=S.n}save();draw()});
+for(const k in D)$(k).addEventListener('change',()=>{if(typeof D[k]==='number')$(k).value=S[k]});
+$('nr').addEventListener('input',e=>{S.n=+e.target.value;$('n').value=S.n;save();draw()});
+;[['com',false],['acad',true]].forEach(([i,v])=>$(i).addEventListener('click',()=>{S.aca=v;save();fill()}));
+document.querySelectorAll('.go').forEach(b=>b.addEventListener('click',()=>{S.n=+b.dataset.n;S.srv=!!b.dataset.srv;save();fill();$("step4").scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+$('reset').addEventListener('click',()=>{S={...D};save();fill();$('msg').textContent='Prices reset.'});
+$('copy').addEventListener('click',async()=>{const t=`Placeholder prices.\nTier 1: ${num(S.free)} free reports per year, then ${usd(S.r1)} per report. Add-ons per report that uses them: clustering ${usd(S.p1)}, dimensionality reduction ${usd(S.p2)}.\nTier 2: ${usd(S.r2)} per report up to ${num(S.b1)} per year, ${usd(S.r2b)} up to ${num(Math.max(S.b1,S.b2))}, ${usd(S.r2c)} above. Minimum ${num(S.min2)} reports per year, optional server ${usd(S.s2)} per year plus $5,000 setup. Each add-on included on up to ${INC}% of reports.\nTier 3: ${usd(S.r3)} per report, server ${usd(S.s3)} per year plus $5,000 setup, add-ons included.\nAcademic discount in tiers 2 and 3: ${S.disc}%.\nValue: ${num(S.mins)} minutes saved per report at ${usd(S.wage)} per hour.`;try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied.'}catch{$('msg').textContent=t}});
+const start=d=>{try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}load(d);fill()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

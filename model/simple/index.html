@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SaaS model simple view</title>
+<meta name="claude:search" content="One-page view of a five-year SaaS revenue forecast with synthetic data. Yearly bars split revenue into new business and renewals, for single users and enterprise, then revenue by geography, with base, upside and downside cases and editable assumptions. Off-white page with cobalt and coral charts. A simpler version of an interactive SaaS financial model.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="weit.css">
+<style>
+:root{--s0:var(--old);--s1:var(--ren);--s2:var(--new);--s3:var(--setup);--g0:var(--primary);--g1:var(--mid);--g2:var(--ink);--g3:var(--accent);--p0:var(--mid);--p1:var(--primary);--t1:#BDD0F6;--t2:var(--mid);--t3:var(--primary)}
+main{max-width:1088px;margin:auto;padding:var(--space-6) max(16px,3vw) 72px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
+.head{margin:var(--space-10) 0 var(--space-6)}h1{margin-top:var(--space-2)}h2+p,h2+.key{margin-top:var(--space-2)}p+.key{margin-top:var(--space-4)}p{max-width:66ch}
+section{margin-top:var(--space-10)}section>.card{margin-top:var(--space-4)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px}.key+div,.key+.two{margin-top:var(--space-4)}
+svg{display:block;width:100%}svg text{fill:var(--ink-muted);font-size:14px}svg .v{fill:var(--ink);font-weight:600}
+b{font-weight:600}.panel+.panel{margin-top:28px}
+#geo{margin:var(--space-4) 0}.edit input{width:88px}.edit .name{white-space:normal;min-width:150px}.edit th.name{padding-left:var(--space-4)}.edit .group .name{font-weight:600;padding-top:20px}.edit .rest td{padding:10px 14px}
+#inputs input{width:92px}details .scroll{margin-bottom:20px}.fold{border-bottom:1px solid var(--line)}#reset{margin-top:var(--space-6)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:var(--space-4) 0}#base h3{margin-top:var(--space-10)}#base .scroll{margin-top:var(--space-4)}
+.time{display:grid;grid-template-columns:minmax(92px,190px) minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px;line-height:20px}.time div{position:relative;height:26px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0/33.333% 100%}.time i{position:absolute;left:0;top:5px;height:16px;border-radius:0 4px 4px 0}.time b{position:absolute;top:3px;font-size:13px;padding:0 6px;white-space:nowrap}
+@media(max-width:700px){.time{grid-template-columns:118px minmax(0,1fr)}#t-base .name{white-space:normal;min-width:104px}.two{grid-template-columns:minmax(0,1fr);gap:32px}table{font-size:13px}.edit .name{min-width:112px}.edit th.name{padding-left:var(--space-2)}}
+</style></head><body><main>
+<div class="top"><span class="brand">Weit Advisory</span><span class="seg" id="scen" role="group" aria-label="Scenario"></span></div>
+<div class="head"><p class="eyebrow">SaaS financial model</p><h1 id="finding">Loading the model…</h1><p class="soft" style="margin-top:8px">Simple view. Synthetic data, in USD.</p></div>
+<div class="card"><h2>Revenue and growth</h2><div class="key" id="key-all"></div><div id="c-all"></div></div>
+<div class="card" style="margin-top:var(--space-6)"><h2>Users and growth</h2><p class="soft">Users at the end of each year. Enterprise counts the 10 users included with each server plus the extra accounts.</p><div class="key" id="key-users"></div><div id="c-users"></div></div>
+<section><h2>Existing contracts, renewals and new business</h2><div class="card"><div class="key" id="key-src"></div><div id="c-mix"></div></div></section>
+<section><h2 id="h-geo"></h2><div class="card"><div class="key" id="key"></div><div class="two"><div><b>Single users</b><div id="c-sub"></div></div><div><b>Enterprise</b><div id="c-ent"></div></div></div></div></section>
+<section><h2>Upside and downside</h2><p id="range"></p><div class="card"><div id="c-scen"></div></div></section>
+<section id="base"><h2>Existing base</h2><p>Customers already under contract when the model starts, by the month their first renewal is due.</p>
+<div class="tools"><span class="seg" id="b-prod" role="group" aria-label="Product"></span><select id="b-geo" aria-label="Geography"></select></div>
+<div class="card"><div class="key" id="key-base"></div><div id="c-base"></div></div><div class="scroll"><table id="t-base"></table></div>
+<h3>One server, several renewal dates</h3><p>User accounts beyond the 10 included with a server renew on their own dates. If the server is not renewed, they end with it.</p>
+<div class="tools"><select id="b-server" aria-label="Server"></select></div><div class="card"><div class="time" id="server"></div></div></section>
+<section><h2>Assumptions</h2><p class="soft">These are the base case, and every number can be changed. 2027 values apply from April, after the actuals. The upside and downside add their changes on top.</p>
+<div class="seg" id="geo" role="group" aria-label="Geography"></div><div class="scroll"><table class="edit" id="a-main"></table></div>
+<details style="margin-top:20px"><summary>Contract lengths and added user accounts</summary><div class="scroll"><table class="edit" id="a-more"></table></div></details>
+<details class="fold"><summary>Upside and downside settings</summary><div><p class="soft" style="margin:0 0 16px">Each value is a change from the base case, in every forecast month. Retention also covers enterprise renewals.</p><div class="scroll"><table id="inputs"></table></div></div></details>
+<button id="reset">Reset all assumptions</button></section>
+<details class="fold" style="margin-top:40px"><summary>All the numbers</summary><div class="scroll"><table id="table"></table></div></details>
+<p class="soft" style="margin-top:28px">Revenue is recognized from January to December and includes setup fees. January to March 2027 are synthetic actuals. The full customer list, monthly detail and the R script are in the <a href="../index.html">full model</a>.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const X = Model, $ = id => document.getElementById(id), YEARS = [0, 1, 2, 3, 4].map(y => X.START + y), GEO = X.G, KEY = 'saas-simple-v5';
+const FIELDS = [['newUsers', 'New users, %'], ['retention', 'Retention, points'], ['ansp', 'ANSP, %'], ['newServers', 'New servers, %']];
+const SRC = [['Existing contracts', 'revOld'], ['Renewals', 'revRen'], ['New business', 'revNew'], ['Setup fees', 'setupRev']];
+const MAIN = [['Single users', [['sub_new', 'New users per month'], ['sub_price', 'Price per user per month, $'], ['sub_renew', 'Renewal rate, %', 1]]],
+  ['Enterprise', [['ent_new', 'New servers per year'], ['ent_seats', 'Users on a new server, including the first 10'], ['ent_academic', 'Academic share of new servers, %', 1], ['aca_renew', 'Academic renewal rate, %', 1], ['com_renew', 'Commercial renewal rate, %', 1], ['aca_base', 'Academic base fee per month, 10 users, $'], ['com_base', 'Commercial base fee per month, 10 users, $'], ['aca_seat_fee', 'Academic fee per extra user per month, $'], ['com_seat_fee', 'Commercial fee per extra user per month, $'], ['ent_setup', 'One-off setup fee, $']]]];
+const MORE = [['User accounts on existing servers', [['seat_add', 'Accounts added per server per year'], ['aca_seat_renew', 'Academic account renewal rate, %', 1], ['com_seat_renew', 'Commercial account renewal rate, %', 1]]],
+  ...[['sub_new', 'new single users'], ['sub_ren', 'renewing single users'], ['ent_new', 'new servers'], ['ent_ren', 'renewing servers'], ['seat_new', 'new user accounts'], ['seat_ren', 'renewing user accounts']].map(([k, t]) => ['Contract length, ' + t, [[k + 1, '1 year, %', 1], [k + 2, '2 years, %', 1], [k, '3 years, the rest', 2]]])];
+const big = v => v >= 999500 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1e3) + 'K', usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const total = l => l.reduce((t, v) => t + v, 0), plus = (...l) => YEARS.map((_, y) => total(l.map(x => x[y])));
+const byYear = (...l) => YEARS.map((_, y) => total(l.map(x => total(x.revenue.slice(y * 12, y * 12 + 12)))));
+let a = X.defaults(), geo = 0, sc = X.scenarioDefaults(), on = 'Base', data, res = {}, timer;
+const state = () => ({ v: 5, sc, on, a }), save = () => { try { localStorage.setItem(KEY, JSON.stringify(state())); } catch {} };
+function adopt(d) { if (d?.v !== 5) return; for (const k in a) a[k].forEach((l, g) => l.forEach((_, y) => { const v = d?.a?.[k]?.[g]?.[y]; if (Number.isFinite(v) && v >= 0) l[y] = v; })); if (sc[d?.on]) on = d.on; for (const s of ['Upside', 'Downside']) for (const [k] of FIELDS) { const v = d?.sc?.[s]?.[k]; if (Number.isFinite(v) && Math.abs(v) <= 1) sc[s][k] = v; } }
+function calc() {
+  for (const n in sc) { const r = X.run(X.applyScenario(a, sc[n]), data); const sub = r.geo.map(q => byYear(q.lines[0])), ent = r.geo.map(q => byYear(q.lines[1], q.lines[2])); const mix = (...ls) => SRC.map(([, k]) => YEARS.map((_, y) => total(r.geo.map(q => total(ls.map(l => total(q.lines[l][k].slice(y * 12, y * 12 + 12)))))))); const live = ls => YEARS.map((_, y) => total(r.geo.map(q => total(ls.map(l => heads(l, q.lines[l].live[y * 12 + 11]))))));
+    res[n] = { users: [live([0]), live([1, 2])], mix: [mix(0), mix(1, 2)], src: SRC.map(([, k]) => YEARS.map((_, y) => total(r.t[k].slice(y * 12, y * 12 + 12)))), sub, ent, all: plus(...sub, ...ent) }; }
+  paint();
+}
+function lines() {
+  const el = $('c-scen'), W = el.clientWidth, H = 300, R = 132, L = 8, T = 26, B = 28, top = Math.max(...Object.values(res).flatMap(q => q.all)) * 1.02, x = i => L + 22 + i * (W - L - R - 22) / 4, y = v => T + (H - T - B) * (1 - v / top);
+  let o = YEARS.map((n, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${n}</text>`).join('') + `<line x1="${L}" x2="${W - R + 10}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>`, last = 1e9;
+  const order = Object.keys(res).sort((a, b) => (a === on) - (b === on));
+  for (const n of order) { const c = n === on ? 'var(--primary)' : 'var(--line-strong)'; o += `<polyline points="${res[n].all.map((v, i) => x(i) + ',' + y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="${n === on ? 4 : 2}" stroke-linejoin="round"/>` + (n === on ? res[n].all.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${c}" stroke="var(--surface)" stroke-width="2"/>`).join('') : ''); }
+  for (const n of Object.keys(res).sort((a, b) => res[a].all[4] - res[b].all[4])) { const t = Math.min(y(res[n].all[4]) + 5, last - 20); last = t; o += `<text ${n === on ? 'class="v"' : ''} x="${x(4) + 12}" y="${t}">${n} ${big(res[n].all[4])}</text>`; }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Revenue by year: ${Object.keys(res).map(n => `${n} reaches ${big(res[n].all[4])} in ${YEARS[4]}`).join(', ')}">${o}</svg>`;
+}
+function bars(id, set, top, what, names, tone, H = 280) {
+  const el = $(id), W = el.clientWidth, T = 26, B = 28, w = W / 5, y = v => T + (H - T - B) * (1 - v / top); let o = `<line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>`;
+  YEARS.forEach((n, i) => { let low = 0; set.forEach((s, g) => { const a = y(low + s[i]), b = y(low); low += s[i]; if (s[i] > 0) o += `<rect x="${w * i + w * .15}" width="${w * .7}" y="${a}" height="${Math.max(.5, b - a - 1.5)}" fill="var(--${tone}${g})"><title>${names[g]}, ${n}: ${big(s[i])}</title></rect>`; });
+    o += `<text class="v" x="${w * (i + .5)}" y="${y(low) - 7}" text-anchor="middle">${big(low)}</text><text x="${w * (i + .5)}" y="${H - 6}" text-anchor="middle">${n}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${what} by year, split into ${names.join(', ')}. The table has the values.">${o}</svg>`;
+}
+function mixed(q) {
+  const el = $('c-mix'), W = el.clientWidth, wide = W >= 760, top = Math.max(...q.mix.flatMap(m => plus(...m))), names = ['Single users', 'Enterprise'], keys = SRC.map(s => s[0]);
+  if (!wide) { el.innerHTML = names.map((n, i) => `<div class="panel"><b>${n}</b><div id="c-mix${i}"></div></div>`).join(''); names.forEach((n, i) => bars('c-mix' + i, q.mix[i], top, n + ' revenue', keys, 's', 250)); return; }
+  const H = 400, T = 26, B = 74, w = W / 5, bw = w * .39, y = v => T + (H - T - B) * (1 - v / top); let o = `<line x1="0" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>`;
+  YEARS.forEach((n, i) => { names.forEach((p, j) => { const x = w * i + w * .08 + j * w * .45; let low = 0; q.mix[j].forEach((s, g) => { const t = y(low + s[i]), b = y(low); low += s[i]; if (s[i] > 0) o += `<rect x="${x}" width="${bw}" y="${t}" height="${Math.max(.5, b - t - 1.5)}" fill="var(--s${g})"><title>${p}, ${n}, ${keys[g]}: ${big(s[i])}</title></rect>`; });
+      o += `<text class="v" x="${x + bw / 2}" y="${y(low) - 7}" text-anchor="middle">${big(low)}</text><text x="${x + bw / 2}" y="${H - B + 18}" text-anchor="middle" style="font-size:12px">${p}</text>`; });
+    o += `<text class="v" x="${w * (i + .5)}" y="${H - 26}" text-anchor="middle" style="font-size:16px">${n}</text><text x="${w * (i + .5)}" y="${H - 7}" text-anchor="middle">Total ${big(q.all[i])}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Single-user and enterprise revenue by year, each split into ${keys.join(', ')}. The table has the values.">${o}</svg>`;
+}
+// Users: a server counts as its 10 included users, plus its extra accounts.
+const count = v => Math.round(v).toLocaleString('en-US'), heads = (p, n) => p === 1 ? n * 10 : n;
+const opening = () => [0, 1].map(e => total(data.base.filter(b => (b.p > 0) === !!e).map(b => heads(b.p, b.n))));
+// Single users and enterprise in one bar per year, with growth on the year before lined up underneath.
+function combined(id, what, set, show, before) {
+  const all = plus(...set), el = $(id), W = el.clientWidth, small = W < 560, L = small ? 82 : 130, H = 410, T = 26, B = 134, w = (W - L) / 5, fs = small ? 11 : 14, names = ['Single users', 'Enterprise'], top = Math.max(...all), y = v => T + (H - T - B) * (1 - v / top);
+  const first = before && [total(before), ...before], rows = [['Total', all], ['Single users', set[0]], ['Enterprise', set[1]]], at = r => H - 54 + r * 23;
+  const grow = (r, i) => { const v = rows[r][1], was = i ? v[i - 1] : first?.[r]; return was ? `${v[i] >= was ? '+' : '−'}${Math.abs((v[i] / was - 1) * 100).toFixed(0)}%` : 'n/a'; };
+  let o = `<line x1="${L}" x2="${W}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/><line x1="0" x2="${W}" y1="${H - 98}" y2="${H - 98}" stroke="var(--line)"/><text x="0" y="${H - 78}" style="font-size:12px">Growth on the year before</text>`;
+  YEARS.forEach((n, i) => { const cx = L + w * (i + .5); let low = 0; set.forEach((s, g) => { const a = y(low + s[i]), b = y(low), h = b - a - 1.5; low += s[i]; if (s[i] > 0) o += `<rect x="${cx - w * .39}" width="${w * .78}" y="${a}" height="${Math.max(.5, h)}" fill="var(--p${g})"><title>${names[g]}, ${n}: ${show(s[i])}, growth ${grow(g + 1, i)}</title></rect>` + (h >= 17 ? `<text x="${cx}" y="${a + h / 2 + fs * .36}" text-anchor="middle" style="font-size:${fs}px;fill:var(--${g ? 'surface' : 'ink'})">${show(s[i])}</text>` : ''); });
+    o += `<text class="v" x="${cx}" y="${y(low) - 7}" text-anchor="middle">${show(low)}</text><text class="v" x="${cx}" y="${H - B + 22}" text-anchor="middle">${n}</text>` + rows.map(([, v], r) => `<text ${r ? '' : 'class="v"'} x="${cx}" y="${at(r)}" text-anchor="middle">${grow(r, i)}</text>`).join(''); });
+  o += rows.map(([t], r) => `<text ${r ? '' : 'class="v"'} x="0" y="${at(r)}" style="font-size:${small ? 12 : 14}px">${t}</text>`).join('');
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${what} by year for single users and enterprise. ${YEARS.map((n, i) => `${n}: ${show(all[i])}${i || before ? ', growth ' + rows.map(([t], r) => `${t.toLowerCase()} ${grow(r, i)}`).join(', ') : ''}`).join('. ')}.">${o}</svg>`;
+}
+// The existing base: what is due for renewal each month, and one server with its accounts.
+const BASE = [['Single users', 'users'], ['Enterprise servers', 'servers'], ['Extra accounts', 'accounts']], MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), month = m => `${MON[m % 12]} ${X.START + Math.floor(m / 12)}`;
+let prod = 0, where = -1;
+function existing() {
+  const unit = BASE[prod][1], list = data.base.filter(b => b.p === prod && (where < 0 || b.g === where)), sum = (N, y, k) => total(list.filter(b => (!N || b.N === N) && (y < 0 || Math.floor(b.end / 12) === y)).map(b => b[k]));
+  $('b-prod').innerHTML = BASE.map(([n], i) => `<button data-p="${i}" aria-pressed="${i === prod}">${n}</button>`).join('');
+  $('key-base').innerHTML = [1, 2, 3].map(N => `<span><i style="background:var(--t${N})"></i>${N}-year term</span>`).join('') + `<span>${unit[0].toUpperCase() + unit.slice(1)} due for renewal each month</span>`;
+  const el = $('c-base'), W = el.clientWidth, H = 300, L = 40, T = 14, B = 28, w = (W - L) / 36, due = Array.from({ length: 36 }, (_, m) => [1, 2, 3].map(N => total(list.filter(b => b.N === N && b.end === m).map(b => b.n)))), most = Math.max(4, ...due.map(total)), step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].find(k => k * 4 >= most) ?? most / 4, top = Math.ceil(most / step) * step, y = v => T + (H - T - B) * (1 - v / top);
+  let o = ''; for (let v = 0; v <= top; v += step) o += `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" style="font-size:13px">${count(v)}</text>`;
+  due.forEach((d, m) => { let low = 0; d.forEach((n, i) => { if (n) o += `<rect x="${L + w * (m + .14)}" width="${w * .72}" y="${y(low + n)}" height="${Math.max(.5, y(low) - y(low + n) - 1)}" fill="var(--t${i + 1})"><title>${month(m)}: ${count(n)} ${unit}, ${i + 1}-year term</title></rect>`; low += n; }); if (m % 12 === 0) o += `<text x="${L + w * m}" y="${H - 6}">${X.START + m / 12}</text>`; });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${BASE[prod][0]} due for renewal each month from 2027 to 2029. The table below has the totals.">${o}</svg>`;
+  const row = (n, f, c = '') => `<tr class="${c}"><th class="name" scope="row">${n}</th>${[0, 1, 2, -1].map(y => `<td>${f(y)}</td>`).join('')}</tr>`;
+  $('t-base').innerHTML = `<thead><tr><th class="name">Due in</th>${YEARS.slice(0, 3).map(n => `<th>${n}</th>`).join('')}<th>Total</th></tr></thead><tbody>${[1, 2, 3].map(N => row(`${N}-year term, ${unit}`, y => count(sum(N, y, 'n')))).join('')}${row(`All ${unit}`, y => count(sum(0, y, 'n')), 'sum')}${row('Monthly fees due for renewal', y => usd(sum(0, y, 'v')))}</tbody>`;
+}
+function server() {
+  const id = $('b-server').value, own = data.base.filter(b => b.id === id && b.p), sv = own.find(b => b.p === 1), list = [['Server, 10 users', sv, 'primary'], ...own.filter(b => b.p === 2).sort((a, b) => a.end - b.end).map(b => [`${b.n} account${b.n === 1 ? '' : 's'}, ${b.N} yr`, b, 'accent'])];
+  $('server').innerHTML = list.map(([n, b, c]) => { const w = b.end / 36 * 100, inside = w > 62; return `<span>${n}</span><div><i style="width:${Math.max(.6, w)}%;background:var(--${c})"></i><b style="${inside ? `right:${100 - w}%;color:var(--${c === 'accent' ? 'ink' : 'on-primary'})` : `left:${w}%`}">${month(b.end)}</b></div>`; }).join('');
+}
+function setBase() {
+  const servers = data.base.filter(b => b.p === 1), rank = b => data.base.filter(c => c.p === 2 && c.id === b.id).length + (b.end > 11 ? 10 : 0);
+  $('b-geo').innerHTML = ['All geographies', ...GEO].map((g, i) => `<option value="${i - 1}">${g}</option>`).join('');
+  $('b-server').replaceChildren(...servers.map(b => new Option(`${b.id}, ${GEO[b.g]}, ${X.SEG[b.seg].toLowerCase()}`, b.id))); $('b-server').value = [...servers].sort((a, b) => rank(b) - rank(a))[0].id;
+  $('b-prod').onclick = e => { const p = e.target.dataset.p; if (p) { prod = +p; existing(); $('b-prod').children[prod].focus(); } };
+  $('b-geo').onchange = e => { where = +e.target.value; existing(); }; $('b-server').onchange = server; server();
+}
+function draw() { if (!res[on]) return; const q = res[on], top = Math.max(...plus(...q.sub), ...plus(...q.ent)); combined('c-all', 'Revenue', [plus(...q.sub), plus(...q.ent)], big); combined('c-users', 'Users at year end', q.users, count, opening()); mixed(q); lines(); existing(); bars('c-sub', q.sub, top, 'Single-user revenue', GEO, 'g'); bars('c-ent', q.ent, top, 'Enterprise revenue', GEO, 'g'); }
+function paint() {
+  const q = res[on], y = YEARS[4];
+  $('scen').innerHTML = Object.keys(sc).map(n => `<button data-n="${n}" aria-pressed="${n === on}">${n}</button>`).join('');
+  $('finding').textContent = `Revenue ${q.all[4] >= q.all[0] ? 'grows' : 'falls'} to ${big(q.all[4])} in ${y}`;
+  const gap = n => { const d = (res[n].all[4] / res.Base.all[4] - 1) * 100; return `${big(res[n].all[4])}, ${Math.abs(d).toFixed(0)}% ${d >= 0 ? 'above' : 'below'} base`; };
+  $('range').textContent = `The upside reaches ${gap('Upside')}. The downside reaches ${gap('Downside')}.`;
+  $('key-all').innerHTML = $('key-users').innerHTML = ['Single users', 'Enterprise'].map((n, i) => `<span><i style="background:var(--p${i})"></i>${n}</span>`).join('');
+  $('key-src').innerHTML = SRC.map(([s], i) => `<span><i style="background:var(--s${i})"></i>${s}</span>`).join('');
+  $('h-geo').textContent = 'Revenue by geography'; $('key').innerHTML = GEO.map((g, i) => `<span><i style="background:var(--g${i})"></i>${g}</span>`).join('');
+  const row = (n, v, c) => `<tr class="${c}"><th class="name" scope="row">${n}</th>${v.map(x => `<td>${usd(x)}</td>`).join('')}</tr>`;
+  const parts = (m, skip) => m.map((v, i) => skip && i === 3 ? '' : row(SRC[i][0], v, 'sub')).join('');
+  $('table').innerHTML = `<thead><tr><th class="name"></th>${YEARS.map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>${row('Total', q.all, 'sum')}${parts(q.src)}${['Single users', 'Enterprise'].map((n, i) => row(n, plus(...[q.sub, q.ent][i]), 'sum') + parts(q.mix[i], !i) + [q.sub, q.ent][i].map((v, g) => row(GEO[g], v, 'sub')).join('')).join('')}</tbody>`;
+  draw();
+}
+const pct = v => +(v * 100).toFixed(2), rest = (k, y) => { const over = a[k + 1][geo][y] + a[k + 2][geo][y] > 1 + 1e-9; return over ? 'over 100%' : pct(X.split(a, k, geo, y)[2]) + '%'; };
+function fields() {
+  $('geo').innerHTML = GEO.map((g, i) => `<button data-g="${i}" aria-pressed="${i === geo}">${g}</button>`).join('');
+  for (const [id, form] of [['a-main', MAIN], ['a-more', MORE]]) $(id).innerHTML = `<thead><tr><th class="name"></th>${YEARS.map(n => `<th>${n}</th>`).join('')}</tr></thead><tbody>${form.map(([t, l]) => `<tr class="group"><th class="name" scope="rowgroup">${t}</th><td colspan="5"></td></tr>` + l.map(([k, n, kind]) => `<tr ${kind === 2 ? 'class="rest"' : ''}><th class="name" scope="row">${n}</th>${YEARS.map((yr, y) => kind === 2 ? `<td data-rest="${k}" data-y="${y}">${rest(k, y)}</td>` : `<td><input type="number" inputmode="decimal" step="${k === 'ent_new' ? 1 : 'any'}" min="0" ${kind ? 'max="100"' : ''} id="${k}-${y}" data-a="${k}" data-y="${y}" data-p="${kind ? 1 : ''}" aria-label="${t}: ${n}, ${GEO[geo]}, ${yr}" value="${kind ? pct(a[k][geo][y]) : a[k][geo][y]}"></td>`).join('')}</tr>`).join('')).join('')}</tbody>`;
+}
+function inputs() { fields(); $('inputs').innerHTML = `<thead><tr><th class="name"></th><th>Upside</th><th>Downside</th></tr></thead><tbody>${FIELDS.map(([k, t]) => `<tr><th class="name" scope="row">${t}</th>${['Upside', 'Downside'].map(s => `<td><input type="number" step="any" min="-100" max="100" id="${s}-${k}" data-s="${s}" data-k="${k}" aria-label="${s}: ${t}" value="${+(sc[s][k] * 100).toFixed(2)}"></td>`).join('')}</tr>`).join('')}</tbody>`; }
+$('scen').onclick = e => { const n = e.target.dataset.n; if (n && res[n]) { on = n; save(); paint(); $('scen').querySelector(`[data-n=${n}]`).focus(); } };
+$('inputs').oninput = e => { const { s, k } = e.target.dataset; if (!s || e.target.value === '' || !e.target.checkValidity()) return; sc[s][k] = +e.target.value / 100; save(); clearTimeout(timer); timer = setTimeout(calc, 150); };
+const edit = e => { const { a: k, y, p } = e.target.dataset; if (!k || e.target.value === '' || !e.target.checkValidity()) return; a[k][geo][y] = p ? +e.target.value / 100 : +e.target.value; save(); for (const c of document.querySelectorAll('[data-rest]')) c.textContent = rest(c.dataset.rest, +c.dataset.y); clearTimeout(timer); timer = setTimeout(calc, 150); };
+$('a-main').oninput = $('a-more').oninput = edit;
+$('a-main').onchange = e => { const t = e.target; if (t.dataset.a !== 'ent_new' || t.value === '' || t.checkValidity()) return; t.value = Math.max(0, Math.round(+t.value)); edit(e); }; // whole servers only
+$('geo').onclick = e => { const g = e.target.dataset.g; if (g) { geo = +g; fields(); $('geo').children[geo].focus(); } };
+$('reset').onclick = () => { a = X.defaults(); sc = X.scenarioDefaults(); save(); inputs(); calc(); };
+let width = 0; const ro = new ResizeObserver(() => { const w = $('c-scen').clientWidth; if (w !== width) { width = w; draw(); } }); ro.observe($('c-scen'));
+const get = async f => { const x = await fetch(f); if (!x.ok) throw Error(f); return x.text(); };
+Promise.all([get('opening_base.csv'), get('actuals.csv')]).then(([b, a]) => {
+  const base = X.readBase(b).rows; data = { base, actuals: X.readActuals(a, base).rows }; setBase();
+  const boot = d => { let s = d; if (!s) try { s = JSON.parse(localStorage.getItem(KEY)); } catch {} adopt(s); inputs(); calc(); };
+  const hot = globalThis.claude?.hot; hot?.snapshot?.(state); if (hot?.ready) hot.ready(boot); else boot(hot?.data);
+}).catch(e => { $('finding').textContent = 'The model could not load its data'; $('range').textContent = `Reload the page to try again. (${e.message})`; });
+}
+</script></body></html>

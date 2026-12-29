@@ -1,0 +1,270 @@
+product,segment,server_id,geography,term_years,renewal_month,quantity,monthly_value
+Subscriptions,,,North America,1,2027-01,12,1396.8
+Subscriptions,,,North America,1,2027-02,8,933.57
+Subscriptions,,,North America,1,2027-03,11,1286.92
+Subscriptions,,,North America,1,2027-04,8,938.32
+Subscriptions,,,North America,1,2027-05,8,940.7
+Subscriptions,,,North America,1,2027-06,13,1532.53
+Subscriptions,,,North America,1,2027-07,8,945.49
+Subscriptions,,,North America,1,2027-08,6,710.92
+Subscriptions,,,North America,1,2027-09,10,1187.88
+Subscriptions,,,North America,1,2027-10,9,1071.81
+Subscriptions,,,North America,1,2027-11,11,1313.32
+Subscriptions,,,North America,1,2027-12,17,2034.83
+Subscriptions,,,North America,2,2027-01,4,451.63
+Subscriptions,,,North America,2,2027-02,2,226.39
+Subscriptions,,,North America,2,2027-03,3,340.45
+Subscriptions,,,North America,2,2027-04,2,227.54
+Subscriptions,,,North America,2,2027-05,2,228.12
+Subscriptions,,,North America,2,2027-06,2,228.7
+Subscriptions,,,North America,2,2027-07,2,229.28
+Subscriptions,,,North America,2,2027-08,2,229.86
+Subscriptions,,,North America,2,2027-09,3,345.67
+Subscriptions,,,North America,2,2027-10,2,231.03
+Subscriptions,,,North America,2,2027-11,3,347.43
+Subscriptions,,,North America,2,2027-12,3,348.31
+Subscriptions,,,North America,2,2028-01,3,349.2
+Subscriptions,,,North America,2,2028-02,2,233.39
+Subscriptions,,,North America,2,2028-03,3,350.98
+Subscriptions,,,North America,2,2028-04,2,234.58
+Subscriptions,,,North America,2,2028-05,2,235.18
+Subscriptions,,,North America,2,2028-06,4,471.55
+Subscriptions,,,North America,2,2028-07,1,118.19
+Subscriptions,,,North America,2,2028-08,2,236.97
+Subscriptions,,,North America,2,2028-09,2,237.58
+Subscriptions,,,North America,2,2028-10,3,357.27
+Subscriptions,,,North America,2,2028-11,2,238.78
+Subscriptions,,,North America,2,2028-12,5,598.48
+Subscriptions,,,North America,3,2027-01,1,109.52
+Subscriptions,,,North America,3,2027-02,1,109.8
+Subscriptions,,,North America,3,2027-03,1,110.08
+Subscriptions,,,North America,3,2027-04,1,110.36
+Subscriptions,,,North America,3,2027-05,1,110.64
+Subscriptions,,,North America,3,2027-06,1,110.92
+Subscriptions,,,North America,3,2027-07,1,111.2
+Subscriptions,,,North America,3,2027-08,1,111.48
+Subscriptions,,,North America,3,2027-09,1,111.77
+Subscriptions,,,North America,3,2027-10,1,112.05
+Subscriptions,,,North America,3,2027-11,1,112.34
+Subscriptions,,,North America,3,2027-12,2,225.24
+Subscriptions,,,North America,3,2028-01,2,225.82
+Subscriptions,,,North America,3,2028-02,1,113.19
+Subscriptions,,,North America,3,2028-03,1,113.48
+Subscriptions,,,North America,3,2028-04,1,113.77
+Subscriptions,,,North America,3,2028-05,1,114.06
+Subscriptions,,,North America,3,2028-06,1,114.35
+Subscriptions,,,North America,3,2028-07,1,114.64
+Subscriptions,,,North America,3,2028-09,2,230.45
+Subscriptions,,,North America,3,2028-10,1,115.52
+Subscriptions,,,North America,3,2028-11,1,115.81
+Subscriptions,,,North America,3,2028-12,2,232.21
+Subscriptions,,,North America,3,2029-01,1,116.4
+Subscriptions,,,North America,3,2029-02,1,116.7
+Subscriptions,,,North America,3,2029-03,1,116.99
+Subscriptions,,,North America,3,2029-04,1,117.29
+Subscriptions,,,North America,3,2029-05,1,117.59
+Subscriptions,,,North America,3,2029-06,1,117.89
+Subscriptions,,,North America,3,2029-07,1,118.19
+Subscriptions,,,North America,3,2029-08,1,118.49
+Subscriptions,,,North America,3,2029-09,1,118.79
+Subscriptions,,,North America,3,2029-10,1,119.09
+Subscriptions,,,North America,3,2029-11,1,119.39
+Subscriptions,,,North America,3,2029-12,2,239.39
+Enterprise servers,Commercial,NA-001,North America,1,2027-01,1,970
+Enterprise user accounts,Commercial,NA-001,North America,1,2027-04,9,2199.18
+Enterprise servers,Academic,NA-002,North America,1,2027-04,1,489
+Enterprise user accounts,Academic,NA-002,North America,1,2027-02,13,1264.2
+Enterprise servers,Commercial,NA-003,North America,1,2027-07,1,985
+Enterprise user accounts,Commercial,NA-003,North America,3,2029-08,5,1234.24
+Enterprise servers,Commercial,NA-004,North America,1,2027-10,1,992
+Enterprise user accounts,Commercial,NA-004,North America,1,2027-05,9,2204.77
+Enterprise user accounts,Commercial,NA-004,North America,2,2027-08,4,957.77
+Enterprise servers,Commercial,NA-005,North America,1,2027-12,1,997
+Enterprise user accounts,Commercial,NA-005,North America,1,2027-07,17,4185.76
+Enterprise servers,Commercial,NA-006,North America,2,2027-04,1,948
+Enterprise user accounts,Commercial,NA-006,North America,1,2027-12,15,3740.49
+Enterprise servers,Academic,NA-007,North America,2,2027-11,1,483
+Enterprise user accounts,Academic,NA-007,North America,1,2027-02,4,388.99
+Enterprise servers,Academic,NA-008,North America,2,2028-05,1,490
+Enterprise user accounts,Academic,NA-008,North America,1,2027-01,4,388
+Enterprise servers,Academic,NA-009,North America,2,2028-12,1,499
+Enterprise user accounts,Academic,NA-009,North America,1,2027-08,13,1283.61
+Enterprise servers,Commercial,NA-010,North America,3,2027-10,1,934
+Enterprise user accounts,Commercial,NA-010,North America,1,2027-05,3,734.92
+Enterprise servers,Commercial,NA-011,North America,3,2028-09,1,960
+Enterprise user accounts,Commercial,NA-011,North America,1,2027-07,7,1723.55
+Enterprise servers,Academic,NA-012,North America,3,2029-07,1,492
+Enterprise user accounts,Academic,NA-012,North America,1,2027-02,14,1361.45
+Enterprise user accounts,Academic,NA-012,North America,2,2028-08,2,197.48
+Subscriptions,,,EMEA,1,2027-01,8,931.2
+Subscriptions,,,EMEA,1,2027-02,5,583.48
+Subscriptions,,,EMEA,1,2027-03,9,1052.93
+Subscriptions,,,EMEA,1,2027-04,5,586.45
+Subscriptions,,,EMEA,1,2027-05,6,705.53
+Subscriptions,,,EMEA,1,2027-06,8,943.09
+Subscriptions,,,EMEA,1,2027-07,5,590.93
+Subscriptions,,,EMEA,1,2027-08,4,473.95
+Subscriptions,,,EMEA,1,2027-09,8,950.3
+Subscriptions,,,EMEA,1,2027-10,6,714.54
+Subscriptions,,,EMEA,1,2027-11,7,835.75
+Subscriptions,,,EMEA,1,2027-12,11,1316.65
+Subscriptions,,,EMEA,2,2027-01,2,225.82
+Subscriptions,,,EMEA,2,2027-02,1,113.19
+Subscriptions,,,EMEA,2,2027-03,2,226.97
+Subscriptions,,,EMEA,2,2027-04,2,227.54
+Subscriptions,,,EMEA,2,2027-05,1,114.06
+Subscriptions,,,EMEA,2,2027-06,2,228.7
+Subscriptions,,,EMEA,2,2027-07,1,114.64
+Subscriptions,,,EMEA,2,2027-08,1,114.93
+Subscriptions,,,EMEA,2,2027-09,2,230.45
+Subscriptions,,,EMEA,2,2027-10,2,231.03
+Subscriptions,,,EMEA,2,2027-11,1,115.81
+Subscriptions,,,EMEA,2,2027-12,3,348.31
+Subscriptions,,,EMEA,2,2028-01,2,232.8
+Subscriptions,,,EMEA,2,2028-02,1,116.7
+Subscriptions,,,EMEA,2,2028-03,2,233.98
+Subscriptions,,,EMEA,2,2028-04,2,234.58
+Subscriptions,,,EMEA,2,2028-05,1,117.59
+Subscriptions,,,EMEA,2,2028-06,2,235.77
+Subscriptions,,,EMEA,2,2028-07,1,118.19
+Subscriptions,,,EMEA,2,2028-08,1,118.49
+Subscriptions,,,EMEA,2,2028-09,2,237.58
+Subscriptions,,,EMEA,2,2028-10,1,119.09
+Subscriptions,,,EMEA,2,2028-11,2,238.78
+Subscriptions,,,EMEA,2,2028-12,3,359.09
+Subscriptions,,,EMEA,3,2027-01,1,109.52
+Subscriptions,,,EMEA,3,2027-03,1,110.08
+Subscriptions,,,EMEA,3,2027-04,1,110.36
+Subscriptions,,,EMEA,3,2027-06,1,110.92
+Subscriptions,,,EMEA,3,2027-07,1,111.2
+Subscriptions,,,EMEA,3,2027-09,1,111.77
+Subscriptions,,,EMEA,3,2027-10,1,112.05
+Subscriptions,,,EMEA,3,2027-12,2,225.24
+Subscriptions,,,EMEA,3,2028-02,1,113.19
+Subscriptions,,,EMEA,3,2028-03,1,113.48
+Subscriptions,,,EMEA,3,2028-04,1,113.77
+Subscriptions,,,EMEA,3,2028-06,1,114.35
+Subscriptions,,,EMEA,3,2028-07,1,114.64
+Subscriptions,,,EMEA,3,2028-09,1,115.22
+Subscriptions,,,EMEA,3,2028-10,1,115.52
+Subscriptions,,,EMEA,3,2028-12,1,116.1
+Subscriptions,,,EMEA,3,2029-01,1,116.4
+Subscriptions,,,EMEA,3,2029-02,1,116.7
+Subscriptions,,,EMEA,3,2029-03,1,116.99
+Subscriptions,,,EMEA,3,2029-05,1,117.59
+Subscriptions,,,EMEA,3,2029-06,1,117.89
+Subscriptions,,,EMEA,3,2029-08,1,118.49
+Subscriptions,,,EMEA,3,2029-09,1,118.79
+Subscriptions,,,EMEA,3,2029-11,1,119.39
+Subscriptions,,,EMEA,3,2029-12,1,119.7
+Enterprise servers,Commercial,EM-001,EMEA,1,2027-03,1,975
+Enterprise user accounts,Commercial,EM-001,EMEA,1,2027-11,4,994.94
+Enterprise servers,Commercial,EM-002,EMEA,1,2027-07,1,985
+Enterprise user accounts,Commercial,EM-002,EMEA,1,2027-01,14,3395
+Enterprise servers,Commercial,EM-003,EMEA,1,2027-12,1,997
+Enterprise user accounts,Commercial,EM-003,EMEA,1,2027-07,8,1969.77
+Enterprise servers,Academic,EM-004,EMEA,2,2027-09,1,480
+Enterprise user accounts,Academic,EM-004,EMEA,1,2027-04,7,684.19
+Enterprise user accounts,Academic,EM-004,EMEA,1,2027-05,7,685.93
+Enterprise servers,Academic,EM-005,EMEA,2,2028-07,1,492
+Enterprise user accounts,Academic,EM-005,EMEA,1,2027-02,3,291.74
+Enterprise servers,Academic,EM-006,EMEA,3,2027-10,1,467
+Enterprise user accounts,Academic,EM-006,EMEA,1,2027-12,14,1396.45
+Enterprise servers,Commercial,EM-007,EMEA,3,2029-03,1,975
+Enterprise user accounts,Commercial,EM-007,EMEA,1,2027-01,6,1455
+Enterprise user accounts,Commercial,EM-007,EMEA,2,2028-06,9,2210.38
+Enterprise user accounts,Commercial,EM-007,EMEA,1,2027-12,2,498.73
+Subscriptions,,,APAC,1,2027-01,6,698.4
+Subscriptions,,,APAC,1,2027-02,3,350.09
+Subscriptions,,,APAC,1,2027-03,5,584.96
+Subscriptions,,,APAC,1,2027-04,4,469.16
+Subscriptions,,,APAC,1,2027-05,3,352.76
+Subscriptions,,,APAC,1,2027-06,5,589.43
+Subscriptions,,,APAC,1,2027-07,3,354.56
+Subscriptions,,,APAC,1,2027-08,3,355.46
+Subscriptions,,,APAC,1,2027-09,5,593.94
+Subscriptions,,,APAC,1,2027-10,4,476.36
+Subscriptions,,,APAC,1,2027-11,4,477.57
+Subscriptions,,,APAC,1,2027-12,7,837.87
+Subscriptions,,,APAC,2,2027-01,1,112.91
+Subscriptions,,,APAC,2,2027-02,1,113.19
+Subscriptions,,,APAC,2,2027-03,1,113.48
+Subscriptions,,,APAC,2,2027-04,1,113.77
+Subscriptions,,,APAC,2,2027-05,1,114.06
+Subscriptions,,,APAC,2,2027-06,1,114.35
+Subscriptions,,,APAC,2,2027-07,1,114.64
+Subscriptions,,,APAC,2,2027-09,1,115.22
+Subscriptions,,,APAC,2,2027-10,1,115.52
+Subscriptions,,,APAC,2,2027-11,1,115.81
+Subscriptions,,,APAC,2,2027-12,2,232.21
+Subscriptions,,,APAC,2,2028-01,1,116.4
+Subscriptions,,,APAC,2,2028-02,1,116.7
+Subscriptions,,,APAC,2,2028-03,1,116.99
+Subscriptions,,,APAC,2,2028-04,1,117.29
+Subscriptions,,,APAC,2,2028-05,1,117.59
+Subscriptions,,,APAC,2,2028-06,1,117.89
+Subscriptions,,,APAC,2,2028-07,1,118.19
+Subscriptions,,,APAC,2,2028-08,1,118.49
+Subscriptions,,,APAC,2,2028-09,1,118.79
+Subscriptions,,,APAC,2,2028-10,1,119.09
+Subscriptions,,,APAC,2,2028-11,1,119.39
+Subscriptions,,,APAC,2,2028-12,1,119.7
+Subscriptions,,,APAC,3,2027-01,1,109.52
+Subscriptions,,,APAC,3,2027-03,1,110.08
+Subscriptions,,,APAC,3,2027-05,1,110.64
+Subscriptions,,,APAC,3,2027-07,1,111.2
+Subscriptions,,,APAC,3,2027-10,1,112.05
+Subscriptions,,,APAC,3,2027-12,1,112.62
+Subscriptions,,,APAC,3,2028-01,1,112.91
+Subscriptions,,,APAC,3,2028-03,1,113.48
+Subscriptions,,,APAC,3,2028-06,1,114.35
+Subscriptions,,,APAC,3,2028-09,1,115.22
+Subscriptions,,,APAC,3,2028-11,1,115.81
+Subscriptions,,,APAC,3,2028-12,1,116.1
+Subscriptions,,,APAC,3,2029-03,1,116.99
+Subscriptions,,,APAC,3,2029-05,1,117.59
+Subscriptions,,,APAC,3,2029-07,1,118.19
+Subscriptions,,,APAC,3,2029-10,1,119.09
+Subscriptions,,,APAC,3,2029-12,1,119.7
+Enterprise servers,Commercial,AP-001,APAC,1,2027-04,1,977
+Enterprise user accounts,Commercial,AP-001,APAC,3,2029-11,11,2736.07
+Enterprise servers,Commercial,AP-002,APAC,1,2027-12,1,997
+Enterprise user accounts,Commercial,AP-002,APAC,2,2027-09,4,960.2
+Enterprise servers,Commercial,AP-003,APAC,2,2028-05,1,980
+Enterprise user accounts,Commercial,AP-003,APAC,3,2027-09,4,931.4
+Enterprise servers,Academic,AP-004,APAC,3,2028-09,1,480
+Enterprise user accounts,Academic,AP-004,APAC,1,2027-05,3,293.97
+Subscriptions,,,Latin America,1,2027-01,2,232.8
+Subscriptions,,,Latin America,1,2027-02,1,116.7
+Subscriptions,,,Latin America,1,2027-03,2,233.98
+Subscriptions,,,Latin America,1,2027-04,2,234.58
+Subscriptions,,,Latin America,1,2027-05,1,117.59
+Subscriptions,,,Latin America,1,2027-06,2,235.77
+Subscriptions,,,Latin America,1,2027-07,2,236.37
+Subscriptions,,,Latin America,1,2027-08,1,118.49
+Subscriptions,,,Latin America,1,2027-09,2,237.58
+Subscriptions,,,Latin America,1,2027-10,1,119.09
+Subscriptions,,,Latin America,1,2027-11,2,238.78
+Subscriptions,,,Latin America,1,2027-12,2,239.39
+Subscriptions,,,Latin America,2,2027-01,1,112.91
+Subscriptions,,,Latin America,2,2027-03,1,113.48
+Subscriptions,,,Latin America,2,2027-06,1,114.35
+Subscriptions,,,Latin America,2,2027-08,1,114.93
+Subscriptions,,,Latin America,2,2027-11,1,115.81
+Subscriptions,,,Latin America,2,2028-01,1,116.4
+Subscriptions,,,Latin America,2,2028-03,1,116.99
+Subscriptions,,,Latin America,2,2028-06,1,117.89
+Subscriptions,,,Latin America,2,2028-09,1,118.79
+Subscriptions,,,Latin America,2,2028-11,1,119.39
+Subscriptions,,,Latin America,3,2027-02,1,109.8
+Subscriptions,,,Latin America,3,2027-07,1,111.2
+Subscriptions,,,Latin America,3,2027-12,1,112.62
+Subscriptions,,,Latin America,3,2028-06,1,114.35
+Subscriptions,,,Latin America,3,2028-12,1,116.1
+Subscriptions,,,Latin America,3,2029-04,1,117.29
+Subscriptions,,,Latin America,3,2029-10,1,119.09
+Enterprise servers,Academic,LA-001,Latin America,1,2027-09,1,495
+Enterprise user accounts,Academic,LA-001,Latin America,1,2027-04,5,488.71
+Enterprise user accounts,Academic,LA-001,Latin America,1,2027-08,12,1184.87
+Enterprise servers,Commercial,LA-002,Latin America,3,2027-05,1,922
+Enterprise user accounts,Commercial,LA-002,Latin America,3,2028-07,10,2388.35
