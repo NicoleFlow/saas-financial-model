@@ -4,7 +4,9 @@ In a previous role, I built a SaaS business case in Excel. It took over a week, 
 
 I knew what the model had to do. The slow part had been writing and maintaining all the formulas by hand. This time I set the requirements and assumptions, AI wrote the calculations, and I had a working model in half a day, using synthetic data. It compares upside and downside cases, takes actuals as they come in, and is easy to extend. The calculation exists twice, in JavaScript and in R, and the two match.
 
-![Summary page of the financial model](docs/model.png)
+**Try it:** [financial model](https://nicoleweit.com/saas-financial-model/) · [simple version](https://nicoleweit.com/saas-financial-model/simple/) · [pricing case study](https://nicoleweit.com/pricing-case-study/)
+
+[![Summary page of the financial model](docs/model.png)](https://nicoleweit.com/saas-financial-model/)
 
 **All data is synthetic.** The company, customers, prices and volumes are made up. The assumptions are educated guesses for comparable markets and products.
 
@@ -21,7 +23,7 @@ I knew what the model had to do. The slow part had been writing and maintaining 
 
 ## Open the pages
 
-The pages load their data from files, so they need a small local web server. Download the repository, open a terminal in its folder and run:
+The pages are online at the links above. To run your own copy, you need a small local web server, because they load their data from files. Download the repository, open a terminal in its folder and run:
 
 ```sh
 python3 -m http.server
@@ -61,4 +63,4 @@ A price per user account gives teams a reason to share logins. That costs the bu
 
 The page goes through the design in five steps: customer segments, value, price structure, price points and presentation. AI built the page and ran the numbers. With placeholder prices, the tiers bring in less than the current model. The page says so, and lists what I would test before a launch.
 
-![Pricing case study](docs/pricing.png)
+[![Pricing case study](docs/pricing.png)](https://nicoleweit.com/pricing-case-study/)
